@@ -48,10 +48,10 @@ hard-break-style = "backslash"
 
 [MD013]
 # Prose breaks at phrase boundaries (CLAUDE.md, "Comments"),
-# with lines of at most 80 columns;
+# with lines of at most 100 columns;
 # stern flags a longer line wherever a break would help,
 # and lets a lone URL run on; tables and code blocks may run longer.
-line-length = 80
+line-length = 100
 code-blocks = false
 stern = true
 

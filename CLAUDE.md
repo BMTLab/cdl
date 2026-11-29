@@ -119,12 +119,12 @@ They explain why and what is not obvious; the code already says what it does.
   (`published by` /, `and` /).
 - Keep the lines of one comment about as wide as each other:
   shell files sit around 50 to 72 columns, Python up to 99,
-  Markdown prose up to 80.
+  Markdown prose up to 100.
 
 The same rules hold for docstrings, Markdown, help texts and commit messages.
 
 Markdown also follows `.rumdl.toml`, which `make lint-md` applies:
-prose of at most 80 columns, tables aligned so their source reads
+prose of at most 100 columns, tables aligned so their source reads
 like the rendered page, `### Fixed` and its kin repeated only per version.
 A table holds short cells; a longer explanation goes below it, as a list.
 
