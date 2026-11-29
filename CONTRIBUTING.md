@@ -18,8 +18,8 @@ Report security issues privately, as [SECURITY.md](./SECURITY.md) explains.
 
 You need bash, zsh, [bats-core](https://github.com/bats-core/bats-core) 1.11+,
 [ShellCheck](https://www.shellcheck.net), [shfmt](https://github.com/mvdan/sh)
-and [rumdl](https://rumdl.dev) 0.3.0
-(`uv tool install rumdl==0.3.0`);
+and [rumdl](https://rumdl.dev) 0.3.9
+(`uv tool install rumdl==0.3.9`);
 Python 3 runs the generator of the width table and its tests;
 the hooks of [commit-checks](https://github.com/BMTLab/commit-checks)
 need Python 3.10 or newer.
