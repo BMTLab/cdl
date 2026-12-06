@@ -35,7 +35,7 @@ repos:
   # and the length of its lines, a reference left to a path
   # that the commit renames or deletes, and the files it adds or leaves out.
   - repo: https://github.com/BMTLab/commit-checks
-    rev: aed86b336d87631bb6a0e7b81cf3ae1901607b8c  # frozen: v1.1.2
+    rev: 2fcd4f79627e049d4edc51a5d537a9b4ef2c8ec4  # frozen: v1.2.0
     hooks:
       - id: trailers
       - id: line-length
