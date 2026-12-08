@@ -153,9 +153,12 @@ owns a block of ten exit codes (`.claude/rules/tools.md`).
 - The commit-msg hook checks the form of every message
   against `committed.toml` and the message hooks of `.pre-commit-config.yaml`:
   a capitalized subject without a full stop, a blank line after it,
-  a body wrapped at 72, trailers that git parses,
-  no WIP or `fixup!` commits, no em-dash.
+  a body wrapped at 72, no line that ends with an article or a possessive,
+  trailers that git parses, no WIP or `fixup!` commits,
+  no en or em dash, and no curly quote or guillemet.
   A URL longer than that ends its line: only a last word may run over.
+  Its first hook, wrap-message, breaks the lines of each trailer again at pauses,
+  so a trailer may stand on one line.
   Never skip the hooks with `--no-verify`; fix what they name.
 - Nothing is committed with a red `make check`,
   and `.idea/` or other generated noise is never committed.

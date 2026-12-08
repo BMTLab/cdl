@@ -7,13 +7,14 @@
 # what the commit adds to the history, read from the index, and its message.
 # The linters, the formatters and the tests run in `make check` and in CI,
 # on the whole working tree, so a commit stays fast.
-# On the message, committed checks the rules of committed.toml,
-# and the last hooks below add the rules committed lacks.
+# On the message, the hook wrap-message of commit-checks runs first:
+# it breaks the lines of each trailer again at pauses.
+# The other hooks of commit-checks then check the rules of the message
+# that committed lacks, and committed checks the rules of committed.toml.
 #
 # A repository is pinned to a commit, with its version in a comment,
 # as `pre-commit autoupdate --freeze` writes it;
 # Dependabot moves both together, as it does for the actions.
-# The local hooks are patterns, which pre-commit matches itself.
 
 default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
@@ -31,14 +32,21 @@ repos:
       - id: check-merge-conflict
       - id: detect-private-key
 
-  # What else only a commit shows: the trailers of the message
-  # and the length of its lines, a reference left to a path
-  # that the commit renames or deletes, and the files it adds or leaves out.
+  # What else only a commit shows: the form of the message,
+  # a reference left to a path that the commit renames or deletes,
+  # and the files that it adds or leaves out.
   - repo: https://github.com/BMTLab/commit-checks
-    rev: 2fcd4f79627e049d4edc51a5d537a9b4ef2c8ec4  # frozen: v1.2.0
+    rev: 119c199a8db84acb17db3aad3be6d61020473628  # frozen: v1.4.0
     hooks:
+      # wrap-message comes first among the hooks of the message, above committed too,
+      # since it rewrites the message that they read.
+      - id: wrap-message
       - id: trailers
       - id: line-length
+      - id: subject-in-imperative-mood
+      - id: blank-line-after-subject
+      - id: message-without-dashes-or-curly-quotes
+      - id: line-ends-without-articles-or-possessives
       - id: references
       - id: temporary-files
       - id: untracked-files
@@ -51,41 +59,3 @@ repos:
     hooks:
       - id: committed
         args: [--commit-file]
-
-  - repo: local
-    hooks:
-      # The subject starts with a verb in the imperative mood:
-      # "Add", never "Added", "Adds" or "Adding".
-      # committed 1.1.11 has this rule, but looks the word up as written,
-      # in a lowercase word list, so a capitalized subject always passes it.
-      # Here the ending decides, except for verbs whose own ending looks alike.
-      - id: subject-in-imperative-mood
-        name: the subject starts in the imperative mood
-        entry: |-
-          (?x) \A
-          (?! (?: Bleed | Breed | Embed | Exceed | Feed | Need | Proceed
-                | Seed | Shed | Speed | Succeed
-                | Bring | Ping | Ring | Sing | Spring | String | Swing | Wing
-              ) \b )
-          [A-Za-z]+ (?: ed | ing | [^aisu\W]s ) \b
-        language: pygrep
-        args: [--multiline]
-        stages: [commit-msg]
-
-      # A blank line parts the subject from the body:
-      # git takes everything up to the first blank line as the subject.
-      - id: blank-line-after-subject
-        name: a blank line after the subject
-        entry: '\A[^#\n][^\n]*\n[^#\n]'
-        language: pygrep
-        args: [--multiline]
-        stages: [commit-msg]
-
-      # The em-dash (U+2014) stays out of messages as it stays out of files.
-      # pygrep matches bytes, so the pattern spells the dash in UTF-8;
-      # comment lines start with #, and git drops them.
-      - id: message-without-em-dash
-        name: no em-dash in the message
-        entry: '^(?!#).*\xe2\x80\x94'
-        language: pygrep
-        stages: [commit-msg]

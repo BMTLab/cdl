@@ -113,9 +113,15 @@ in `.pre-commit-config.yaml`:
 - a blank line, then a body wrapped at 72 columns
   that says what changed and why;
   a longer URL ends its line, since only a last word may run over;
+- no line that ends with an article or a possessive, such as "the" or "its",
+  since a line breaks where a reader would pause;
 - trailers, such as `Co-authored-by:`, in the form that git parses:
   a key of one word, a long value indented, no blank line between them;
-- no WIP or `fixup!` commits, and no em-dash.
+- no WIP or `fixup!` commits, no en or em dash, and no curly quote or guillemet.
+
+Before these checks, the hook breaks the lines of each trailer again at pauses,
+where a line runs past 72 characters or ends with an article or a possessive,
+so a trailer may stand on one line.
 
 ```text
 Fix the width of Hangul names in the listing
