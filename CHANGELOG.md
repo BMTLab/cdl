@@ -26,6 +26,11 @@ and this project adheres to [Semantic Versioning][semver].
   or that adds a temporary file,
   and it names the untracked files that the commit leaves out.
   Its hooks need Python 3.10 or newer.
+- A style test of `make check` checks that wrap-message of commit-checks
+  runs first among the hooks of the message in `.pre-commit-config.yaml`,
+  since it rewrites the message;
+  it reads the config through yq, which `make check` now needs,
+  and CI installs yq at a pinned version.
 
 ## [2.0.1] - 2026-10-21
 

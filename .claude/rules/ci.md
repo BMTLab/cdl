@@ -43,7 +43,7 @@ paths:
   and does the same for the hook repositories of `.pre-commit-config.yaml`.
   A new action gets the same treatment, and `permissions` stay empty at the top
   and minimal per job.
-- The tools a job uses are pinned too: shellcheck, shfmt and actionlint
+- The tools a job uses are pinned too: shellcheck, shfmt, actionlint and yq
   by version and SHA-256 for both Linux architectures,
   bats-core by tag and commit;
   a download reaches the PATH only after its digest matches.

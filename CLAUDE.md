@@ -20,7 +20,9 @@ CONTRIBUTING.md is the short public version of the same rules.
     `test_budget.bats` counts the commands of a call.
   - `style`: the rules a machine can check, the facts several files share,
     the release steps (`test_release.bats`),
-    and the command lines and the guard of the tools (`test_tools.bats`).
+    the command lines and the guard of the tools (`test_tools.bats`),
+    and the order of the hooks of the message in `.pre-commit-config.yaml`,
+    which `test_pre_commit_config.bats` reads through yq.
   - `support`: the helpers every test loads through `test_helper.bash`;
     in `bin/`, the width oracle and the zsh completion driver.
 - `tools/`

@@ -3,7 +3,7 @@
 # Install the tools that a CI job needs, at pinned versions.
 #
 # Usage: tools/ci/install-tools.sh TOOL...
-#   TOOL is shellcheck, shfmt or actionlint for their pinned release binaries
+#   TOOL is shellcheck, shfmt, actionlint or yq for their pinned release binaries
 #   (Linux x86_64 or arm64), bats for bats-core at a pinned commit,
 #   or any other name for a system package, from apt-get or Homebrew.
 # Effects: installs the tools under ${RUNNER_TEMP:-~/.local}/cdl-tools,
@@ -45,7 +45,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 # region Pinned versions
 
-# The versions of ShellCheck and shfmt match what the maintainer runs,
+# The versions of ShellCheck, shfmt and yq match what the maintainer runs,
 # so CI and a local `make check` judge the code alike.
 # To move one: change the version, then take the new digests
 # from `gh release view TAG --repo OWNER/REPO --json assets`.
@@ -60,6 +60,11 @@ readonly SHFMT_SHA256_ARM64='5f2db09dae91fca848f7adbdd014632e921a383863a2ad7e045
 readonly ACTIONLINT_VERSION='1.7.12'
 readonly ACTIONLINT_SHA256_AMD64='8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8'
 readonly ACTIONLINT_SHA256_ARM64='325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6'
+
+# yq reads .pre-commit-config.yaml for the test of the order of its hooks.
+readonly YQ_VERSION='4.54.3'
+readonly YQ_SHA256_AMD64='129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973'
+readonly YQ_SHA256_ARM64='89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67'
 
 readonly BATS_VERSION='1.14.0'
 readonly BATS_COMMIT='eb7f42f8d608ac693d7a4b67474f6714ea68cfc5'
@@ -262,6 +267,22 @@ function install_actionlint() {
 
   tar -xzf "${archive}" -C "${work_directory}" actionlint
   install -m 0755 "${work_directory}/actionlint" "${TOOLS_BIN_DIRECTORY}/actionlint"
+}
+
+#######################################
+# Install the pinned yq.
+#######################################
+function install_yq() {
+  local arch digest binary
+
+  arch="$(asset_arch 'amd64' 'arm64')"
+  digest="$(digest_for "${arch}" 'amd64' "${YQ_SHA256_AMD64}" "${YQ_SHA256_ARM64}")"
+
+  binary="$(download_verified \
+    "https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_${arch}" \
+    "${digest}")"
+
+  install -m 0755 "${binary}" "${TOOLS_BIN_DIRECTORY}/yq"
 }
 
 #######################################
@@ -484,6 +505,7 @@ function main() {
       shellcheck) install_shellcheck "${work_directory}" ;;
       shfmt) install_shfmt ;;
       actionlint) install_actionlint "${work_directory}" ;;
+      yq) install_yq ;;
       bats) install_bats "${work_directory}" ;;
       *) packages+=("${tool}") ;;
     esac
