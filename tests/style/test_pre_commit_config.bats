@@ -100,8 +100,14 @@ function list_message_hook_faults() {
       _faults_ref+=("${id} runs before wrap-message")
     fi
 
-    if [[ -v repositories["${id}"] && "${id}" != 'committed'
-      && "${repositories["${id}"]}" != "${COMMIT_CHECKS_REPOSITORY}" ]]; then
+    # committed comes from a repository of its own, and a missing hook has none.
+    # Each condition keeps to one line: shfmt 3.14.1, which CI pins, and 3.15.0
+    # put the && of a [[ ]] broken over two lines on different lines.
+    if [[ "${id}" == 'committed' || ! -v repositories["${id}"] ]]; then
+      continue
+    fi
+
+    if [[ "${repositories["${id}"]}" != "${COMMIT_CHECKS_REPOSITORY}" ]]; then
       _faults_ref+=("${id} comes from ${repositories["${id}"]}, not from commit-checks")
     fi
   done
