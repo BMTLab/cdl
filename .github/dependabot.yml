@@ -2,7 +2,8 @@
 #
 # Keeps the actions in .github/workflows
 # and the hook repositories in .pre-commit-config.yaml up to date.
-# They are pinned to commits with the version in a comment,
+# They are pinned to a SHA with the version in a comment,
+# as the header of .pre-commit-config.yaml says,
 # and Dependabot moves both together in one weekly pull request per kind.
 # A release must be a week old before it is proposed,
 # so a compromised version has time to be noticed and pulled.
