@@ -5,7 +5,7 @@
 # They are pinned to a SHA with the version in a comment,
 # as the header of .pre-commit-config.yaml says,
 # and Dependabot moves both together in one weekly pull request per kind.
-# A release must be a week old before it is proposed,
+# A release must be 3 days old before it is proposed,
 # so a compromised version has time to be noticed and pulled.
 # The commit messages keep the default "Bump ..." subject,
 # which meets the rules of committed.toml; a "ci:" prefix would not.
@@ -18,7 +18,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 3
     groups:
       github-actions:
         patterns:
@@ -32,7 +32,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 3
     groups:
       pre-commit:
         patterns:

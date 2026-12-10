@@ -19,8 +19,9 @@ paths:
 - `.github/workflows`: `ci-main.yml` calls the reusable
   `ci-lint`, `ci-workflow-lint`, `ci-test` and `ci-release`.
 - `.github/dependabot.yml`: weekly grouped updates of the actions
-  and the hook repositories, after a seven-day cooldown.
-- `.github/zizmor.yml`: the one zizmor finding this repository accepts.
+  and the hook repositories, after a cooldown of 3 days.
+- `.github/zizmor.yml`: the one zizmor finding this repository accepts,
+  and the cooldown of 3 days that its audit `dependabot-cooldown` holds.
 - `.github/actionlint.yaml`: the runner label actionlint does not know yet.
 
 ## Rules

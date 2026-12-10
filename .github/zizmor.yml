@@ -14,3 +14,9 @@ rules:
   self-repository:
     ignore:
       - ci-main.yml
+
+  # Dependabot waits 3 days for a release, as .github/dependabot.yml says,
+  # where the audit asks at least 7 days by default.
+  dependabot-cooldown:
+    config:
+      days: 3
