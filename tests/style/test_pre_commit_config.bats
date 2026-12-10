@@ -102,8 +102,6 @@ function list_message_hook_faults() {
     fi
 
     # committed comes from a repository of its own, and a missing hook has none.
-    # Each condition keeps to one line: shfmt 3.14.1, which CI pins, and 3.15.0
-    # put the && of a [[ ]] broken over two lines on different lines.
     if [[ "${id}" == 'committed' || ! -v repositories["${id}"] ]]; then
       continue
     fi
