@@ -160,7 +160,9 @@ owns a block of ten exit codes (`.claude/rules/tools.md`).
   no en or em dash, and no curly quote or guillemet.
   A URL longer than that ends its line: only a last word may run over.
   Its first hook, wrap-message, breaks the lines of each trailer again at pauses,
-  so a trailer may stand on one line.
+  so a trailer may stand on one line,
+  and add-session-trailer adds `Session:` with the UUID of a session of Claude Code
+  that commits, so no session writes it by hand.
   Never skip the hooks with `--no-verify`; fix what they name.
 - Nothing is committed with a red `make check`,
   and `.idea/` or other generated noise is never committed.

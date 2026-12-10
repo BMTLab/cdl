@@ -124,6 +124,8 @@ in `.pre-commit-config.yaml`:
 Before these checks, the hook breaks the lines of each trailer again at pauses,
 where a line runs past 72 characters or ends with an article or a possessive,
 so a trailer may stand on one line.
+Where a session of Claude Code commits, it also adds a `Session:` trailer
+with the UUID of that session.
 
 ```text
 Fix the width of Hangul names in the listing
