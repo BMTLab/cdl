@@ -6,7 +6,7 @@
 # described in a tiny syntax and stamped with one fixed time.
 # The canned lines, and the rows cdl prints for them,
 # test the formatter on its own.
-# test_helper.bash loads it.
+# test-helper.bash loads it.
 
 # region Fixed time
 

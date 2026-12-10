@@ -15,16 +15,16 @@ CONTRIBUTING.md is the short public version of the same rules.
 - `cdl.plugin.zsh`: the file zsh plugin managers load,
   one line that sources `cdl.sh`.
 - `tests/`
-  - `unit`: the formatter, fed with canned `ls -l` lines.
-  - `integration`: cdl end to end, once per shell in `TEST_SHELLS`;
-    `test_budget.bats` counts the commands of a call.
+  - `unit`: the formatter, fed with canned `ls -l` lines, in `cdl.bats`.
+  - `integration/cdl`: cdl end to end, once per shell in `TEST_SHELLS`;
+    `budget.bats` counts the commands of a call.
   - `style`: the rules a machine can check, the facts several files share,
-    the release steps (`test_release.bats`),
-    the command lines and the guard of the tools (`test_tools.bats`),
+    the release steps (`release.bats`),
+    the command lines and the guard of the tools (`tools.bats`),
     and the order of the hooks of the message in `.pre-commit-config.yaml`,
-    which `test_pre_commit_config.bats` reads through yq.
-  - `support`: the helpers every test loads through `test_helper.bash`;
-    in `bin/`, the width oracle and the zsh completion driver.
+    which `pre-commit-config.bats` reads through yq.
+  - `helpers`: the helpers every test loads through `test-helper.bash`,
+    the width oracle `screen-cells` and the zsh completion driver `zsh-completions`.
 - `tools/`
   - `gen-width-table.py`: generates the width table in `cdl.sh`
     from the Unicode data of Python.

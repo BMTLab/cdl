@@ -5,7 +5,7 @@
 # Each one lands in FAKE_BIN_DIRECTORY, which sandbox_setup puts first on PATH,
 # so a test can reproduce another system (BSD ls, Homebrew gls)
 # or another awk without touching the machine.
-# test_helper.bash loads it.
+# test-helper.bash loads it.
 
 # region Real tools
 

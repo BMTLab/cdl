@@ -7,7 +7,7 @@
 
 bats_require_minimum_version 1.11.0
 
-load '../support/test_helper'
+load '../helpers/test-helper'
 
 # region Setup
 

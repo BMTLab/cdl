@@ -5,7 +5,7 @@
 # On failure each one prints what it expected,
 # what it got, and the whole run,
 # so a red test explains itself without a rerun.
-# test_helper.bash loads it.
+# test-helper.bash loads it.
 
 # region Status
 

@@ -2,12 +2,12 @@
 
 # Test how cdl picks the target directory, enters it, and reports a failure.
 #
-# The pipe as a source of the target lives in test_stdin.bats,
-# files, URIs and a leading ~ in test_paths.bats.
+# The pipe as a source of the target lives in stdin.bats,
+# files, URIs and a leading ~ in paths.bats.
 
 bats_require_minimum_version 1.11.0
 
-load '../support/test_helper'
+load '../../helpers/test-helper'
 
 function setup() {
   sandbox_setup

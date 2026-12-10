@@ -13,7 +13,7 @@
 #   60 ZSH_COMPLETIONS_ERR_USAGE: an unknown option, or not three arguments,
 #   61 ZSH_COMPLETIONS_ERR_TIMEOUT: the completion did not end in five seconds,
 #   69 ZSH_COMPLETIONS_ERR_INTERNAL: a bug in this script.
-# See: tests/integration/test_completion.bats.
+# See: tests/integration/cdl/completion.bats.
 #
 # How it works:
 #   The candidates come sorted, as a user meets them at the prompt.

@@ -85,19 +85,23 @@ The suite lives in `tests/`:
 | `tests/unit`        | The formatter, fed with canned `ls -l` lines.                       |
 | `tests/integration` | cdl end to end: navigation, pipes, listing, `ls` flavors, rc files. |
 | `tests/style`       | The code style rules and the facts several files share.             |
-| `tests/support`     | Helpers loaded by every test (see `test_helper.bash`).              |
+| `tests/helpers`     | Helpers loaded by every test (see `test-helper.bash`).              |
+
+In each directory of a kind, a test of a file lies at the path of that file,
+as `tests/unit/cdl.bats` for `cdl.sh`,
+and several test files of one file lie in a directory of its name, as `tests/integration/cdl`.
 
 Every unit and integration test runs once per shell in `TEST_SHELLS`:
 `make test TEST_SHELLS='bash zsh /bin/bash'`.
 Each test starts from a sandbox (its own `HOME`, `PATH`, locale and terminal),
 where fakes stand in for BSD `ls`, `gls` and other awks
-(see `tests/support/fakes.bash`).
+(see `tests/helpers/fakes.bash`).
 
 A good test states one rule in its name
 (`a second operand fails with CDL_ERR_USAGE instead of being ignored`)
 and follows the Arrange, Act and Assert sections.
 Prefer one parameterized test over copies:
-see `bats_test_function` in `tests/unit/test_formatter.bats`.
+see `bats_test_function` in `tests/unit/cdl.bats`.
 
 A few quick tests, one or two for each main path of cdl,
 carry the tag `# bats test_tags=smoke`.

@@ -6,10 +6,10 @@
 # Effects: none.
 # Dependencies: sed.
 # Settings: SANDBOX_UTF8_LOCALE, a UTF-8 locale to read characters in
-#   (C.UTF-8), which tests/support/sandbox.bash sets.
+#   (C.UTF-8), which tests/helpers/sandbox.bash sets.
 # Exit codes: 0 success,
 #   89 SCREEN_CELLS_ERR_INTERNAL: a bug in this script.
-# See: tests/support/screen.bash.
+# See: tests/helpers/screen.bash.
 #
 # How it works:
 #   A small oracle, apart from the width table inside cdl.sh,

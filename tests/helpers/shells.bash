@@ -7,7 +7,7 @@
 # Snippets run in bash and in zsh alike,
 # so they avoid the names that zsh reserves,
 # such as `status`, `path` and `argv`.
-# test_helper.bash loads it.
+# test-helper.bash loads it.
 
 # region Runners
 

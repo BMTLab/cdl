@@ -20,8 +20,8 @@ shell_variant      = bash
 binary_next_line   = true
 switch_case_indent = true
 
-# The test tools in tests/support/bin are shell scripts without an extension.
-[tests/support/bin/*]
+# The programs of tests/helpers are shell scripts without an extension.
+[tests/helpers/{screen-cells,zsh-completions}]
 shell_variant      = bash
 binary_next_line   = true
 switch_case_indent = true

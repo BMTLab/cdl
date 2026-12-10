@@ -8,7 +8,8 @@
 *.sh      text eol=lf diff=bash
 *.bash    text eol=lf diff=bash
 *.bats    text eol=lf diff=bash
-tests/support/bin/* text eol=lf diff=bash
+tests/helpers/screen-cells    text eol=lf diff=bash
+tests/helpers/zsh-completions text eol=lf diff=bash
 *.py      text eol=lf diff=python
 *.md      text eol=lf diff=markdown
 *.yml     text eol=lf

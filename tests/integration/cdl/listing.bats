@@ -4,11 +4,11 @@
 #
 # GNU ls, uutils ls or gls make the compact listing.
 # Machines with only a BSD ls skip these tests;
-# test_ls_flavors.bats covers the BSD path.
+# ls-flavors.bats covers the BSD path.
 
 bats_require_minimum_version 1.11.0
 
-load '../support/test_helper'
+load '../../helpers/test-helper'
 
 function setup() {
   sandbox_setup

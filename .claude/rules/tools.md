@@ -1,18 +1,20 @@
 ---
 paths:
   - "tools/**"
-  - "tests/support/bin/*"
+  - "tests/helpers/screen-cells"
+  - "tests/helpers/zsh-completions"
   - "Makefile"
 ---
 
 # Tools
 
 Every script of the repository but `cdl.sh` is a tool:
-the scripts of `tools/` and `tests/support/bin/`, and the Makefile.
+the scripts of `tools/`, the programs of `tests/helpers`, which have no extension,
+and the Makefile.
 
 ## The guard
 
-- Every standalone script (`tools/*.sh`, `tests/support/bin/*`)
+- Every standalone script (`tools/*.sh` and the programs of `tests/helpers`)
   ends with the execution guard of the style,
   so a test can source it for its functions:
   strict mode, the traps and the call of `main` all sit inside it.
@@ -42,9 +44,9 @@ no block shared.
 | 30-39 | `tools/release-notes.sh`            | `NOTES_ERR_*`              |
 | 40-49 | `tools/bench.sh`                    | `BENCH_ERR_*`              |
 | 50-59 | `tools/gen-width-table.py`          | `EXIT_*`                   |
-| 60-69 | `tests/support/bin/zsh-completions` | `ZSH_COMPLETIONS_ERR_*`    |
+| 60-69 | `tests/helpers/zsh-completions`     | `ZSH_COMPLETIONS_ERR_*`    |
 | 70-79 | `Makefile`                          | `MAKE_ERR_*`               |
-| 80-89 | `tests/support/bin/screen-cells`    | `SCREEN_CELLS_ERR_*`       |
+| 80-89 | `tests/helpers/screen-cells`        | `SCREEN_CELLS_ERR_*`       |
 | 90-99 | `tools/ci/report-environment.sh`    | `REPORT_ENVIRONMENT_ERR_*` |
 
 The codes of the Makefile belong to its recipes.

@@ -9,12 +9,13 @@
 
 bats_require_minimum_version 1.11.0
 
-load '../support/test_helper'
+load '../helpers/test-helper'
 
 # region Helpers
 
 #######################################
-# List the shell files of the project, relative to its root.
+# List the shell files of the project, relative to its root:
+# the helper programs of tests/helpers are the files there without an extension.
 #
 # Outputs:
 #   One path per line: scripts, helpers and test files.
@@ -23,7 +24,8 @@ function shell_files() {
   (
     cd "${CDL_ROOT}" || exit
     find . \( -path ./.git -o -path ./.idea \) -prune -o -type f \
-      \( -name '*.sh' -o -name '*.bash' -o -name '*.bats' -o -path './tests/support/bin/*' \) \
+      \( -name '*.sh' -o -name '*.bash' -o -name '*.bats' \
+      -o \( -path './tests/helpers/*' ! -name '*.*' \) \) \
       -print | sed 's#^\./##' | sort
   )
 }
@@ -36,7 +38,7 @@ function shell_files() {
 #   the shell files without the tests and their support modules.
 #######################################
 function script_files() {
-  shell_files | grep -v -E '\.bats$|^tests/support/[^/]+\.bash$'
+  shell_files | grep -v -E '\.bats$|^tests/helpers/[^/]+\.bash$'
 }
 
 #######################################
@@ -138,7 +140,7 @@ function report_violations() {
     if [[ -n "${verdict}" ]]; then
       violations+=("${file}: ${verdict}")
     fi
-  done < <(shell_files | grep -E '\.bats$|^tests/support/[^/]+\.bash$')
+  done < <(shell_files | grep -E '\.bats$|^tests/helpers/[^/]+\.bash$')
 
   # Assert
   report_violations 'headers of the tests' "${violations[@]}"

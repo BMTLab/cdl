@@ -21,9 +21,14 @@ VERSION := $(shell sed -n 's/^\# Version: *//p' $(SCRIPT))
 
 SHELL_FILES := $(SCRIPT) \
                $(wildcard tools/*.sh tools/ci/*.sh) \
-               $(wildcard tests/support/*.bash tests/support/bin/*) \
+               $(wildcard tests/helpers/*) \
                $(wildcard docs/demo/*.bash)
-BATS_FILES  := $(wildcard tests/*/*.bats)
+# The tests at any depth below tests/: they lie in a folder for each kind,
+# then at the path of the file that each one tests, and bats reads no subfolder of a folder.
+# git lists the files that it tracks or would add, and the * of its pathspec matches a / too;
+# make cannot hold a NUL, so the list keeps to names that git prints as they are.
+# The recursive = runs git only for a target that reads the list, so make install needs no git.
+BATS_FILES   = $(sort $(shell git ls-files --cached --others --exclude-standard -- 'tests/*.bats'))
 
 # ─── Tools (override on the command line) ───────────────────────────────
 
@@ -37,7 +42,7 @@ PRE_COMMIT   ?= pre-commit
 VHS          ?= vhs
 
 # The test files that hold a test tagged smoke, the ones `make smoke` runs.
-SMOKE_FILES = $(shell grep -l '^\# bats test_tags=.*smoke' $(wildcard tests/unit/*.bats tests/integration/*.bats))
+SMOKE_FILES = $(shell grep -l '^\# bats test_tags=.*smoke' $(filter tests/unit/% tests/integration/%,$(BATS_FILES)))
 
 # Shells the suite runs cdl in, one full pass each.
 # On macOS: make test TEST_SHELLS='/bin/bash zsh' covers bash 3.2.
@@ -153,12 +158,12 @@ test-shells: ## Run the unit and integration tests in every shell of TEST_SHELLS
 	    report=(--report-formatter junit --output "$$report_directory"); \
 	  fi; \
 	  CDL_TEST_SHELL="$$shell" $(BATS) $(BATS_JOBS) $(BATS_FLAGS) "$${report[@]}" \
-	    tests/unit tests/integration || exit $(MAKE_ERR_TESTS); \
+	    $(filter tests/unit/% tests/integration/%,$(BATS_FILES)) || exit $(MAKE_ERR_TESTS); \
 	done
 
 test-style: ## Check the code style rules and the facts files share
 	$(call step,'bats: style rules')
-	@$(BATS) $(BATS_JOBS) $(BATS_FLAGS) tests/style
+	@$(BATS) $(BATS_JOBS) $(BATS_FLAGS) $(filter tests/style/%,$(BATS_FILES))
 
 smoke: ## Run the tests tagged smoke, a quick part of the suite, in every shell of TEST_SHELLS
 	@for shell in $(TEST_SHELLS); do \

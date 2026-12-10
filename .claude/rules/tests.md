@@ -28,7 +28,7 @@ paths:
   each sample carries the description that names the test.
 - A style test collects every violation first,
   and fails once with the whole list.
-- The width oracle `tests/support/bin/screen-cells` stays independent
+- The width oracle `tests/helpers/screen-cells` stays independent
   of the width table in `cdl.sh`; extend both when the samples gain a script.
 - A fixed bug gets a test that fails on the old code;
   a new behavior gets its test before the README mentions it.

@@ -5,13 +5,13 @@
 # A dash brings the options; any other word brings the directories and files
 # that it begins, as cdl takes both, and the directories under CDPATH,
 # as cd offers them. bash runs the completion function itself;
-# zsh runs on a pseudo-terminal through tests/support/bin/zsh-completions,
+# zsh runs on a pseudo-terminal through tests/helpers/zsh-completions,
 # with compinit, as a user meets it.
 # Each test belongs to one shell and skips in the other.
 
 bats_require_minimum_version 1.11.0
 
-load '../support/test_helper'
+load '../../helpers/test-helper'
 
 function setup() {
   sandbox_setup
@@ -69,7 +69,7 @@ function zsh_completions() {
     shift
   fi
 
-  CDL_ZSH="${CDL_SHELL_PATH}" "${__CDL_SUPPORT_DIRECTORY}/bin/zsh-completions" \
+  CDL_ZSH="${CDL_SHELL_PATH}" "${__CDL_HELPERS_DIRECTORY}/zsh-completions" \
     ${options[@]+"${options[@]}"} "${CDL_SCRIPT}" "${WORK_DIRECTORY}" "$1"
 }
 

@@ -4,12 +4,12 @@
 #
 # It strips escape sequences, counts screen cells,
 # and checks how rows line up in columns.
-# tests/support/bin/screen-cells counts the cells,
+# tests/helpers/screen-cells counts the cells,
 # a separate process and a separate implementation
 # from the width table inside cdl.sh.
-# test_helper.bash loads it.
+# test-helper.bash loads it.
 
-SCREEN_CELLS="${__CDL_SUPPORT_DIRECTORY}/bin/screen-cells"
+SCREEN_CELLS="${__CDL_HELPERS_DIRECTORY}/screen-cells"
 
 # region Text
 

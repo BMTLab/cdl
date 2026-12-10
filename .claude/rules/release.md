@@ -3,7 +3,7 @@ paths:
   - "CHANGELOG.md"
   - "tools/ci/release.sh"
   - "tools/release-notes.sh"
-  - "tests/style/test_release.bats"
+  - "tests/style/release.bats"
 ---
 
 # Versions, changelog, release

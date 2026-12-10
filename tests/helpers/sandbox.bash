@@ -4,7 +4,7 @@
 #
 # Everything cdl reads from the environment is pinned,
 # so a result never depends on the machine that runs the suite.
-# test_helper.bash loads it.
+# test-helper.bash loads it.
 
 # region Locale
 

@@ -20,7 +20,7 @@
 #     (a test can skip instead of failing on an older Python),
 #   53 EXIT_NO_REGION: the file has no `# region Width table`
 #     ... `# endregion Width table` block.
-# See: make widths, tests/style/test_width_table.bats.
+# See: make widths, tests/style/width-table.bats.
 #
 # How it works:
 #   The table comes from the Unicode database bundled with Python
