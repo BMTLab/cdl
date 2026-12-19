@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning][semver].
   since it rewrites the message;
   it reads the config through yq, which `make check` now needs,
   and CI installs yq at a pinned version.
+- CI starts a run again, up to five attempts in all, when GitHub gave a job no runner.
+  The style tests of `make check` now need jq for it.
 
 ## [2.0.1] - 2026-10-21
 

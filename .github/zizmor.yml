@@ -15,6 +15,16 @@ rules:
     ignore:
       - ci-main.yml
 
+  # workflow_run runs with a token that may write, also after a run of a fork,
+  # so the audit flags each use of it.
+  # ci-rerun.yml checks out the default branch alone,
+  # so no code of a pull request runs with that token.
+  # Its script also reads the name of the branch, which the author of a fork chooses,
+  # and hands it to gh as one quoted argument.
+  dangerous-triggers:
+    ignore:
+      - ci-rerun.yml
+
   # Dependabot waits 3 days for a release, as .github/dependabot.yml says,
   # where the audit asks at least 7 days by default.
   dependabot-cooldown:

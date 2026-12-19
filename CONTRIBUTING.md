@@ -19,9 +19,11 @@ Report security issues privately, as [SECURITY.md](./SECURITY.md) explains.
 You need bash, zsh, [bats-core](https://github.com/bats-core/bats-core) 1.11+,
 [ShellCheck](https://www.shellcheck.net), [shfmt](https://github.com/mvdan/sh),
 [rumdl](https://rumdl.dev) 0.3.9
-(`uv tool install rumdl==0.3.9`)
-and [yq](https://github.com/mikefarah/yq) 4,
-which reads `.pre-commit-config.yaml` for a style test;
+(`uv tool install rumdl==0.3.9`),
+[yq](https://github.com/mikefarah/yq) 4,
+which reads `.pre-commit-config.yaml` for a style test,
+and [jq](https://jqlang.org),
+which answers for gh in the tests of `tools/ci/rerun-lost-jobs.sh`;
 Python 3 runs the generator of the width table and its tests;
 the hooks of [commit-checks](https://github.com/BMTLab/commit-checks)
 need Python 3.10 or newer.

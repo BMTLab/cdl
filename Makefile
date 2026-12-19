@@ -116,7 +116,7 @@ version: ## Print the version of cdl.sh
 	@printf '%s\n' '$(VERSION)'
 
 deps: ## Check the tools that the targets need
-	@for tool in awk bash zsh $(BATS) parallel $(SHELLCHECK) $(SHFMT) $(RUMDL) $(PYTHON) $(PRE_COMMIT) $(VHS); do \
+	@for tool in awk bash zsh $(BATS) parallel $(SHELLCHECK) $(SHFMT) $(RUMDL) $(PYTHON) yq jq $(PRE_COMMIT) $(VHS); do \
 	  if command -v "$$tool" >/dev/null 2>&1; then \
 	    printf '  $(GREEN)✓$(RESET) %s\n' "$$tool"; \
 	  else \

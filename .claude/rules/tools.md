@@ -37,20 +37,21 @@ and documents every code in its header.
 A style test holds the rule: no code named twice, no file across two blocks,
 no block shared.
 
-| Codes | File                                | Names                      |
-| ----: | ----------------------------------- | -------------------------- |
-| 10-19 | `tools/ci/install-tools.sh`         | `INSTALL_ERR_*`            |
-| 20-29 | `tools/ci/release.sh`               | `RELEASE_ERR_*`            |
-| 30-39 | `tools/release-notes.sh`            | `NOTES_ERR_*`              |
-| 40-49 | `tools/bench.sh`                    | `BENCH_ERR_*`              |
-| 50-59 | `tools/gen-width-table.py`          | `EXIT_*`                   |
-| 60-69 | `tests/helpers/zsh-completions`     | `ZSH_COMPLETIONS_ERR_*`    |
-| 70-79 | `Makefile`                          | `MAKE_ERR_*`               |
-| 80-89 | `tests/helpers/screen-cells`        | `SCREEN_CELLS_ERR_*`       |
-| 90-99 | `tools/ci/report-environment.sh`    | `REPORT_ENVIRONMENT_ERR_*` |
+|   Codes | File                             | Names                      |
+| ------: | -------------------------------- | -------------------------- |
+|   10-19 | `tools/ci/install-tools.sh`      | `INSTALL_ERR_*`            |
+|   20-29 | `tools/ci/release.sh`            | `RELEASE_ERR_*`            |
+|   30-39 | `tools/release-notes.sh`         | `NOTES_ERR_*`              |
+|   40-49 | `tools/bench.sh`                 | `BENCH_ERR_*`              |
+|   50-59 | `tools/gen-width-table.py`       | `EXIT_*`                   |
+|   60-69 | `tests/helpers/zsh-completions`  | `ZSH_COMPLETIONS_ERR_*`    |
+|   70-79 | `Makefile`                       | `MAKE_ERR_*`               |
+|   80-89 | `tests/helpers/screen-cells`     | `SCREEN_CELLS_ERR_*`       |
+|   90-99 | `tools/ci/report-environment.sh` | `REPORT_ENVIRONMENT_ERR_*` |
+| 100-109 | `tools/ci/rerun-lost-jobs.sh`    | `RERUN_ERR_*`              |
 
 The codes of the Makefile belong to its recipes.
-A new tool takes the next free block, 100-109, and a line in this table.
+A new tool takes the next free block, 110-119, and a line in this table.
 Codes stay below 126, where the shell's own codes begin.
 make itself exits with 2 whenever a recipe fails;
 the code of the recipe shows in its error line (`Error 71`).

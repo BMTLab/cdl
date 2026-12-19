@@ -21,6 +21,7 @@ CONTRIBUTING.md is the short public version of the same rules.
   - `style`: the rules a machine can check, the facts several files share,
     the release steps (`release.bats`),
     the command lines and the guard of the tools (`tools.bats`),
+    which runs of CI start again (`rerun-lost-jobs.bats`),
     and the order of the hooks of the message in `.pre-commit-config.yaml`,
     which `pre-commit-config.bats` reads through yq.
   - `helpers`: the helpers every test loads through `test-helper.bash`,

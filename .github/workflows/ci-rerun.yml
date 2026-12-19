@@ -1,0 +1,49 @@
+# .github/workflows/ci-rerun.yml
+#
+# Starts a CI run again when GitHub gave some of its jobs no runner.
+# At times, GitHub has too few macOS runners: it cancels a job
+# that gets none in 15 minutes, and the run fails, though no test failed.
+# tools/ci/rerun-lost-jobs.sh decides: a run where a job failed by itself
+# stays red, and so does one that has had its last attempt.
+#
+# workflow_run reads this file and the script from the default branch,
+# never from the pull request whose run ended,
+# so its token serves no code of a pull request.
+
+name: Rerun
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+
+# Each ended run gets one look, and none cancels the look at another run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  rerun:
+    name: 🔁 Rerun the jobs without a runner
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # gh run rerun starts the run again.
+      contents: read
+
+    steps:
+      - name: ⚙️ Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🔁 Rerun
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: tools/ci/rerun-lost-jobs.sh "${RUN_ID}"
