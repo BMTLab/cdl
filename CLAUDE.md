@@ -119,9 +119,8 @@ They explain why and what is not obvious; the code already says what it does.
   a multi-word preposition (`instead` / `of`).
   A line never ends on a preposition or a conjunction
   (`published by` /, `and` /).
-- Keep the lines of one comment about as wide as each other:
-  shell files sit around 50 to 72 columns, Python up to 99,
-  Markdown prose up to 100.
+- Break a sentence at a pause even where more words would fit on the line:
+  lines of uneven width are fine.
 
 The same rules hold for docstrings, Markdown, help texts and commit messages.
 
