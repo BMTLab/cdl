@@ -9,7 +9,7 @@
 # Dependencies: awk, python3; gls, mawk and GNU parallel when they are installed.
 # Exit codes: 0 success,
 #   99 REPORT_ENVIRONMENT_ERR_INTERNAL: a bug in this script.
-# See: .claude/rules/ci.md.
+# See: .github/workflows/ci-lint.yml, .github/workflows/ci-test.yml.
 #
 # How it works:
 #   The table names the shells under test, the ls and awk that cdl picks,

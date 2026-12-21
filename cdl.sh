@@ -20,7 +20,7 @@
 #   30 CDL_ERR_CHDIR, 31 CDL_ERR_NOT_FOUND, 32 CDL_ERR_DENIED, 33 CDL_ERR_NOT_DIRECTORY,
 #   40 CDL_ERR_LIST,
 #   50 CDL_ERR_NOT_SOURCED.
-# See: cdl --help, README.md, CLAUDE.md, tests/.
+# See: cdl --help, README.md, CONTRIBUTING.md, tests/.
 #
 # How it works:
 #   The file runs in bash 3.2+ and zsh 5.0+, on Linux and macOS,

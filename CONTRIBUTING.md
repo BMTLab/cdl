@@ -142,9 +142,7 @@ so names with those letters pushed the next column to the right.
 
 ## Code style
 
-The full house rules live in [CLAUDE.md](./CLAUDE.md)
-and [`.claude/rules/`](./.claude/rules), for people and coding agents alike.
-In short:
+These are the house rules, for people and coding agents alike:
 
 - English for code, comments and messages; no em-dash anywhere.
 - Single quotes unless a string expands something.
@@ -156,10 +154,10 @@ In short:
   and a `$(...)` value is assigned on a line of its own.
 - Errors go through `__cdl_error` with a named `CDL_ERR_*` code.
 - The return codes of cdl go by tens: the tens digit names what failed,
-  and the units digit why. Every tool of the repository owns
-  a block of ten exit codes that no other tool uses.
-  CLAUDE.md lists the codes of cdl under "Exit codes",
-  and `.claude/rules/tools.md` the blocks of the tools.
+  and the units digit why.
+  Every tool of the repository owns a block of ten exit codes that no other tool uses.
+  The README lists the codes of cdl,
+  and the section "Exit codes of the tools" below lists the blocks of the tools.
 - Long files fold into `# region Name` and `# endregion Name` blocks.
 - Comments explain why, and break lines between phrases, never inside one.
 
@@ -167,6 +165,65 @@ In short:
 `make lint` applies `.shellcheckrc` through ShellCheck,
 and `make lint-md` applies `.rumdl.toml` through rumdl.
 The style tests check the rest.
+
+### The code of cdl.sh
+
+- It runs in bash 3.2 and zsh 5.0, so it uses no `[[ -v NAME ]]`, `local -n`, `local -A`,
+  `declare -A`, `mapfile`, `${var,,}`, `${var^}`, `${var@Q}`, `|&`, `;;&`,
+  negative index of an array or `EPOCHREALTIME`.
+- It works under whatever options the user's shell has, and never sets one, such as `set -e`:
+  under zsh, an entry point starts with `emulate -L zsh`, and nothing else sets options.
+- External commands run through `command`, and `cd` through `builtin cd`,
+  so the aliases and functions of the user cannot replace them.
+- A result travels in `REPLY`, and the caller declares `local REPLY`,
+  since `$(...)` costs a fork.
+- Sourcing it runs no external command and is safe to repeat:
+  the `readonly` codes are guarded, and the probes start fresh.
+- A listing runs `ls` once and `awk` once, and `tput` only without `COLUMNS`;
+  the probes of `ls` and `awk` run once per shell session.
+- Its awk program is POSIX awk, since it runs under gawk, mawk, BSD awk
+  and busybox awk (1.34 and later, as the parser of 1.30 loses functions):
+  no `gensub`, `strftime`, `length(array)`, `\x` escape
+  or interval of a regex, such as `{n}`.
+  It runs under `LC_ALL=C` and decodes UTF-8 by hand.
+- Its return codes are a public API:
+  `CDL_ERR_CHDIR` (30) says that a directory cannot be entered,
+  and `CDL_ERR_NOT_FOUND` (31) that this is because it does not exist.
+  A new reason takes the next free code in the ten of its category,
+  and a new category the next free ten, below 126;
+  a code keeps its value within a major version.
+  The card, `cdl --help` and the README document every code, and a style test holds the scheme.
+
+The scripts of `tools/` keep to bash 3.2 too,
+since macOS runs `install-tools.sh` before Homebrew brings a newer bash.
+The Python code keeps to Python 3.10 and the standard library.
+
+### Exit codes of the tools
+
+Every script of the repository but `cdl.sh` is a tool:
+the scripts of `tools/`, the programs of `tests/helpers` and the Makefile.
+A tool owns a block of ten exit codes, so a code in a CI log names its script and its reason.
+It names its codes after itself, as `RELEASE_ERR_VERSION`,
+gives the first of its block to a wrong command line when it has one,
+gives the last to a bug, and documents each code in its header.
+
+|   Codes | File                             | Names                      |
+| ------: | -------------------------------- | -------------------------- |
+|   10-19 | `tools/ci/install-tools.sh`      | `INSTALL_ERR_*`            |
+|   20-29 | `tools/ci/release.sh`            | `RELEASE_ERR_*`            |
+|   30-39 | `tools/release-notes.sh`         | `NOTES_ERR_*`              |
+|   40-49 | `tools/bench.sh`                 | `BENCH_ERR_*`              |
+|   50-59 | `tools/gen-width-table.py`       | `EXIT_*`                   |
+|   60-69 | `tests/helpers/zsh-completions`  | `ZSH_COMPLETIONS_ERR_*`    |
+|   70-79 | `Makefile`                       | `MAKE_ERR_*`               |
+|   80-89 | `tests/helpers/screen-cells`     | `SCREEN_CELLS_ERR_*`       |
+|   90-99 | `tools/ci/report-environment.sh` | `REPORT_ENVIRONMENT_ERR_*` |
+| 100-109 | `tools/ci/rerun-lost-jobs.sh`    | `RERUN_ERR_*`              |
+
+A new tool takes the next free block, 110-119, and a line in this table.
+Codes stay below 126, where the shell's own codes begin.
+make itself exits with 2 whenever a recipe fails,
+and names the code of the recipe in its error line, as `Error 71`.
 
 ## Pull requests
 

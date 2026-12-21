@@ -8,7 +8,7 @@
 #   source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 # Effects: none; it defines functions, and CI_SCRIPT_NAME when it is unset.
 # Dependencies: sha256sum, or shasum on macOS.
-# See: .claude/rules/ci.md.
+# See: tools/ci/release.sh, tools/ci/rerun-lost-jobs.sh.
 #
 # Version: 1.0.0
 

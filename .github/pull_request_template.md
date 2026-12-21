@@ -21,6 +21,6 @@ for example bash 5.3 and zsh 5.9 on Ubuntu 26.04.
 - [ ] The code follows the house rules:
   functions with headers, named error codes,
   comments that break between phrases
-  ([CLAUDE.md](https://github.com/BMTLab/cdl/blob/main/CLAUDE.md)).
+  ([CONTRIBUTING.md](https://github.com/BMTLab/cdl/blob/main/CONTRIBUTING.md)).
 - [ ] The listing path starts no new external command
   (`make bench` shows no regression).

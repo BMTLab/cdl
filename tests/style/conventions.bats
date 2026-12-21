@@ -263,7 +263,7 @@ function named_exit_codes() {
 
   # Arrange:
   # the codes of cdl.sh, a public API of their own,
-  # apart from the blocks of the tools (see .claude/rules/tools.md).
+  # apart from the blocks of the tools (see "Exit codes of the tools" in CONTRIBUTING.md).
   codes="$(sed -n 's/^: "\${\(CDL_ERR_[A-Z_]*\):=\([0-9]*\)}"$/\2 \1/p' "${CDL_SCRIPT}")"
 
   # Act:
@@ -361,28 +361,6 @@ function named_exit_codes() {
   fi
 
   report_violations 'settings' "${violations[@]}"
-}
-
-@test "the map in CLAUDE.md names the regions of cdl.sh in order" {
-  local regions
-  local mapped
-
-  # Arrange
-  regions="$(sed -n 's/^# region //p' "${CDL_SCRIPT}" | paste -sd ',' - | sed 's/,/, /g')"
-
-  # Act:
-  # the numbered list under the map, each item up to its first comma,
-  # which leaves out the regions of the awk program.
-  mapped="$(
-    awk '
-      /^The regions of `cdl.sh` read top to bottom:$/ { inside = 1; next }
-      inside && /^[0-9]+\. / { sub(/^[0-9]+\. /, ""); sub(/,.*/, ""); print; listed = 1; next }
-      listed && /^$/ { exit }
-    ' "${CDL_ROOT}/CLAUDE.md" | paste -sd ',' - | sed 's/,/, /g'
-  )"
-
-  # Assert
-  assert_equal "${mapped}" "${regions}" 'regions'
 }
 
 # endregion Facts several files share

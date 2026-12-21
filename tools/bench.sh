@@ -13,7 +13,7 @@
 #   41 BENCH_ERR_SHELL: a shell to measure is not installed,
 #   42 BENCH_ERR_CLOCK: a shell to measure has no EPOCHREALTIME clock,
 #   49 BENCH_ERR_INTERNAL: a bug in this script.
-# See: tools/bench.sh -h, make bench, CLAUDE.md.
+# See: tools/bench.sh -h, make bench.
 #
 # How it works:
 #   Each shell runs all its calls in one process,

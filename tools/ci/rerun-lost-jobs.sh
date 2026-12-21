@@ -14,7 +14,7 @@
 #   100 RERUN_ERR_USAGE: no ID of a run, or more than one argument,
 #   101 RERUN_ERR_GITHUB: gh could not read the run or start it again,
 #   109 RERUN_ERR_INTERNAL: a bug in this script.
-# See: .claude/rules/ci.md, .github/workflows/ci-rerun.yml.
+# See: .github/workflows/ci-rerun.yml.
 #
 # How it works:
 #   GitHub cancels a job that gets no runner in 15 minutes, and the run then fails,
