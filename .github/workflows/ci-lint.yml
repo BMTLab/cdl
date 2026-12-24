@@ -54,10 +54,13 @@ jobs:
 
       # The action checks the binary it downloads against the digest
       # that the release publishes; make runs it as a contributor does.
+      # Dependabot moves the action alone:
+      # whoever takes its pull request moves the input version here,
+      # and rumdl in CONTRIBUTING.md, to the same release.
       - name: 🔧 Install rumdl
-        uses: rvben/rumdl@237760b9734bb27a55594226f9a5aa91eeb33d90 # v0.4.2
+        uses: rvben/rumdl@fd5cb6dbca46cf91637c55567dbda6bfcdc20b06 # v0.4.4
         with:
-          version: 0.3.9
+          version: 0.4.4
           install-only: true
 
       - name: 📝 rumdl

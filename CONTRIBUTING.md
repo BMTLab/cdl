@@ -18,8 +18,8 @@ Report security issues privately, as [SECURITY.md](./SECURITY.md) explains.
 
 You need bash, zsh, [bats-core](https://github.com/bats-core/bats-core) 1.11+,
 [ShellCheck](https://www.shellcheck.net), [shfmt](https://github.com/mvdan/sh),
-[rumdl](https://rumdl.dev) 0.3.9
-(`uv tool install rumdl==0.3.9`),
+[rumdl](https://rumdl.dev) 0.4.4
+(`uv tool install rumdl==0.4.4`),
 [yq](https://github.com/mikefarah/yq) 4,
 which reads `.pre-commit-config.yaml` for a style test,
 and [jq](https://jqlang.org),
