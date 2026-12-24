@@ -418,12 +418,14 @@ function named_exit_codes() {
 }
 
 @test "every text file that git keeps ends with a newline" {
-  # Arrange: the file format rule asks for a newline after the last line.
+  local -r list="${BATS_TEST_TMPDIR}/files"
   local file
   local -a files=() violations=()
 
-  mapfile -d '' -t files < <(git -C "${CDL_ROOT}" ls-files -z)
-  wait "$!"
+  # Arrange: the file format rule asks for a newline after the last line.
+  # git writes the list into a file, so a failure of git ends the test here.
+  git -C "${CDL_ROOT}" ls-files -z >"${list}"
+  mapfile -d '' -t files <"${list}"
 
   # Act:
   for file in "${files[@]}"; do
