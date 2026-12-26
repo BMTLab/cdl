@@ -472,6 +472,23 @@ function named_exit_codes() {
   assert_output ''
 }
 
+@test "no script exits in its trap of INT, which would let a loop of bash around it go on" {
+  local file match
+  local -a violations=()
+
+  # Arrange: the scripts of the repository are the input.
+
+  # Act
+  while IFS= read -r file; do
+    while IFS= read -r match; do
+      violations+=("${file}:${match}")
+    done < <(grep -nE '^[[:space:]]*trap .*exit.*[[:space:]](INT|SIGINT)([[:space:]]|$)' "${CDL_ROOT}/${file}")
+  done < <(script_files)
+
+  # Assert
+  report_violations "give the signal back, as trap 'trap - INT; kill -INT \"\$\$\"' INT" "${violations[@]}"
+}
+
 @test "every endregion closes the open region it names" {
   local file verdict
   local -a violations=()

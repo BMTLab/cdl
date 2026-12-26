@@ -175,6 +175,27 @@ bats_test_function \
   --description 'rerun-lost-jobs.sh with two runs ends with RERUN_ERR_USAGE' \
   -- a_wrong_command_line_of_rerun_ends_with_usage 7 8
 
+# Regression: the script ended with an exit of 130, and the loop started its next pass.
+@test "Ctrl+C ends rerun-lost-jobs.sh and the loop of bash around it" {
+  # Arrange: a gh during which the user presses Ctrl+C.
+  # shellcheck disable=SC2329 # The script under test calls it, through export -f.
+  function gh() { kill -INT 0; }
+  export -f gh
+
+  # Act:
+  # the loop has a session of its own, so the signal stays away from bats,
+  # which may run with SIGINT ignored, where no bash that it starts could trap it.
+  # macOS has neither setsid nor the --default-signal of GNU env, so perl does both.
+  run --separate-stderr \
+    perl -MPOSIX -e '$SIG{INT} = "DEFAULT"; setsid() > 0 or die "no session: $!"; exec @ARGV' \
+    bash -c 'for pass in 1 2; do "$1" 7; printf "after pass %s\n" "${pass}"; done' _ \
+    "${CDL_ROOT}/tools/ci/rerun-lost-jobs.sh"
+
+  # Assert
+  assert_failure 130
+  assert_output ''
+}
+
 @test "rerun-lost-jobs.sh ends with RERUN_ERR_GITHUB when gh fails" {
   # Arrange
   function gh() { return 1; }

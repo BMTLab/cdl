@@ -34,6 +34,11 @@ and this project adheres to [Semantic Versioning][semver].
 - CI starts a run again, up to five attempts in all, when GitHub gave a job no runner.
   The style tests of `make check` now need jq for it.
 
+### Fixed
+
+- Ctrl+C also ends a loop of bash around a script of `tools/`,
+  which used to go on with its next pass.
+
 ## [2.0.1] - 2026-10-21
 
 ### Fixed

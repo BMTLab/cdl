@@ -312,7 +312,9 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   # and install-tools.sh runs on it before Homebrew brings another.
   shopt -s inherit_errexit 2>/dev/null || true
   trap '__internal_error "$?" "${LINENO}" "${BASH_COMMAND}"' ERR
-  trap 'exit 130' INT
+  # At Ctrl+C, the script ends by the signal itself, so that a loop of bash around it ends too:
+  # after an exit with 130, that loop would start its next pass.
+  trap 'trap - INT; kill -INT "$$"' INT
   trap 'exit 143' TERM
 
   main "$@"
