@@ -155,7 +155,13 @@ bats_test_function \
 #   $@: The command line.
 #######################################
 function a_wrong_command_line_of_rerun_ends_with_usage() {
-  # Arrange: the command line is the input.
+  # Arrange:
+  # a gh that fails, so that a line which passes the check asks nobody,
+  # and a locale in which [0-9] of a regular expression also matches a superscript two.
+  # shellcheck disable=SC2329 # The script under test calls it, through export -f.
+  function gh() { return 1; }
+  export -f gh
+  export LC_ALL='en_US.UTF-8'
 
   # Act
   run --separate-stderr "${CDL_ROOT}/tools/ci/rerun-lost-jobs.sh" "$@"
@@ -171,6 +177,9 @@ bats_test_function \
 bats_test_function \
   --description 'rerun-lost-jobs.sh with a word for a run ends with RERUN_ERR_USAGE' \
   -- a_wrong_command_line_of_rerun_ends_with_usage last
+bats_test_function \
+  --description 'rerun-lost-jobs.sh with a superscript two for a run ends with RERUN_ERR_USAGE' \
+  -- a_wrong_command_line_of_rerun_ends_with_usage $'\xc2\xb2'
 bats_test_function \
   --description 'rerun-lost-jobs.sh with two runs ends with RERUN_ERR_USAGE' \
   -- a_wrong_command_line_of_rerun_ends_with_usage 7 8
@@ -216,7 +225,8 @@ bats_test_function \
 #   $@: The arguments of rerun_run_seven.
 #######################################
 function an_answer_without_facts_ends_with_github() {
-  # Arrange: the answer is the input.
+  # Arrange: a locale in which [0-9] of a regular expression also matches a superscript two.
+  export LC_ALL='en_US.UTF-8'
 
   # Act
   rerun_run_seven "$@"
@@ -234,6 +244,12 @@ bats_test_function \
 bats_test_function \
   --description 'rerun-lost-jobs.sh ends with RERUN_ERR_GITHUB when the branch has no run' \
   -- an_answer_without_facts_ends_with_github '"failure"' 1 "${LOST_JOB}" ''
+bats_test_function \
+  --description 'rerun-lost-jobs.sh ends with RERUN_ERR_GITHUB when the attempt is a superscript two' \
+  -- an_answer_without_facts_ends_with_github '"failure"' $'"\xc2\xb2"' "${LOST_JOB}"
+bats_test_function \
+  --description 'rerun-lost-jobs.sh ends with RERUN_ERR_GITHUB when the newest run is a superscript two' \
+  -- an_answer_without_facts_ends_with_github '"failure"' 1 "${LOST_JOB}" $'\xc2\xb2'
 
 # endregion Errors
 

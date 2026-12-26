@@ -15,7 +15,8 @@ load '../helpers/test-helper'
 #   $@: The command line.
 #######################################
 function a_wrong_command_line_of_bench_ends_with_usage() {
-  # Arrange: the command line is the input.
+  # Arrange: a locale in which [0-9] of a regular expression also matches a superscript two.
+  export LC_ALL='en_US.UTF-8'
 
   # Act
   run --separate-stderr "${CDL_ROOT}/tools/bench.sh" "$@"
@@ -31,6 +32,9 @@ bats_test_function \
 bats_test_function \
   --description 'bench.sh -n with a word ends with BENCH_ERR_USAGE' \
   -- a_wrong_command_line_of_bench_ends_with_usage -n many
+bats_test_function \
+  --description 'bench.sh -n with a superscript two ends with BENCH_ERR_USAGE' \
+  -- a_wrong_command_line_of_bench_ends_with_usage -n $'\xc2\xb2'
 bats_test_function \
   --description 'bench.sh -d without a directory ends with BENCH_ERR_USAGE' \
   -- a_wrong_command_line_of_bench_ends_with_usage -d

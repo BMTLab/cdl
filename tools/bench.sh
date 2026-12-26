@@ -159,7 +159,9 @@ function main() {
     case "$1" in
       -n)
         # The number reaches arithmetic in the shell it times.
-        if [[ ! "${2-}" =~ ^[1-9][0-9]*$ ]]; then
+        # In en_US.UTF-8, [0-9] would also match a digit that arithmetic cannot read,
+        # such as a superscript two, and so would [1-9].
+        if [[ ! "${2-}" =~ ^[123456789][[:digit:]]*$ ]]; then
           printf 'bench: -n needs a number of calls, not: %s\n' "${2-}" >&2
 
           return "${BENCH_ERR_USAGE}"

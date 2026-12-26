@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning][semver].
 
 - Ctrl+C also ends a loop of bash around a script of `tools/`,
   which used to go on with its next pass.
+- `tools/bench.sh` and `tools/ci/rerun-lost-jobs.sh` refuse a superscript two for a number,
+  which they took for a digit in a locale such as en_US.UTF-8.
 
 ## [2.0.1] - 2026-10-21
 

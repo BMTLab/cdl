@@ -155,7 +155,9 @@ function main() {
   local reason
   local newest_id
 
-  if (($# != 1)) || [[ ! "${run_id}" =~ ^[0-9]+$ ]]; then
+  # In en_US.UTF-8, [0-9] would also match a digit that arithmetic cannot read,
+  # such as a superscript two.
+  if (($# != 1)) || [[ ! "${run_id}" =~ ^[[:digit:]]+$ ]]; then
     ci_error "give the ID of one run, not '$*'" "${RERUN_ERR_USAGE}" || return
   fi
 
@@ -166,7 +168,7 @@ function main() {
   read -r lost_count failed_count <<<"${job_counts}"
 
   # The numbers reach arithmetic only as plain digits.
-  if [[ ! "${attempt} ${lost_count} ${failed_count}" =~ ^[0-9]+\ [0-9]+\ [0-9]+$ ]]; then
+  if [[ ! "${attempt} ${lost_count} ${failed_count}" =~ ^[[:digit:]]+\ [[:digit:]]+\ [[:digit:]]+$ ]]; then
     ci_error "gh gave no facts of run ${run_id}: '${facts}', '${job_counts}'" \
       "${RERUN_ERR_GITHUB}" || return
   fi
@@ -182,7 +184,7 @@ function main() {
   newest_id="$(ask_github run list --workflow "${RERUN_WORKFLOW}" --branch "${branch}" \
     --limit 1 --json databaseId --jq '.[0].databaseId')"
 
-  if [[ ! "${newest_id}" =~ ^[0-9]+$ ]]; then
+  if [[ ! "${newest_id}" =~ ^[[:digit:]]+$ ]]; then
     ci_error "gh found no run of ${branch}, not even ${run_id}" "${RERUN_ERR_GITHUB}" || return
   fi
 
