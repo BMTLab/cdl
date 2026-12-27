@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning][semver].
   which used to go on with its next pass.
 - `tools/bench.sh` and `tools/ci/rerun-lost-jobs.sh` refuse a superscript two for a number,
   which they took for a digit in a locale such as en_US.UTF-8.
+- `tools/gen-width-table.py` names a file that is not UTF-8 and exits with 51.
+  It used to end with a traceback and status 1.
 
 ## [2.0.1] - 2026-10-21
 

@@ -707,6 +707,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         return fail(error, EXIT_NO_REGION)
     except OSError as error:
         return fail(error, EXIT_FAILURE)
+    except UnicodeDecodeError as error:
+        # Unlike an OSError, it names no file.
+        path = arguments.write or arguments.check
+
+        return fail(ValueError(f"{path}: {error}"), EXIT_FAILURE)
 
 
 if __name__ == "__main__":

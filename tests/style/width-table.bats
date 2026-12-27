@@ -14,6 +14,9 @@ load '../helpers/test-helper'
 # the file was generated from another Unicode version than this Python ships.
 readonly UNICODE_MISMATCH=52
 
+# The value is that of EXIT_FAILURE in tools/gen-width-table.py.
+readonly GENERATOR_FAILURE=51
+
 #######################################
 # Generate the width table once per file.
 # Without python3, it skips the tests.
@@ -167,3 +170,38 @@ for __sample in "${__CELL_SAMPLES[@]}"; do
 done
 
 # endregion Content
+
+# region Error model
+
+#######################################
+# Check that a mode refuses a file that is not UTF-8, and leaves it as it is.
+# Regression: such a file ended the generator with a traceback and status 1.
+#
+# Arguments:
+#   1: The mode, --check or --write.
+#######################################
+function mode_refuses_a_file_that_is_not_utf8() {
+  local -r mode="$1"
+  local -r target="${BATS_TEST_TMPDIR}/latin1.sh"
+
+  # Arrange
+  printf '# caf\xe9\n' >"${target}"
+  cp -- "${target}" "${target}.before"
+
+  # Act
+  run --separate-stderr python3 "${GENERATOR}" "${mode}" "${target}"
+
+  # Assert
+  assert_failure "${GENERATOR_FAILURE}"
+  assert_stderr_contains "${target}: "
+  assert_stderr_contains "can't decode byte"
+  cmp -- "${target}" "${target}.before"
+}
+
+for __mode in --check --write; do
+  bats_test_function \
+    --description "${__mode} refuses a file that is not UTF-8 with EXIT_FAILURE" \
+    -- mode_refuses_a_file_that_is_not_utf8 "${__mode}"
+done
+
+# endregion Error model
