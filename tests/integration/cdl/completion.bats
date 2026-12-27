@@ -13,6 +13,13 @@ bats_require_minimum_version 1.11.0
 
 load '../../helpers/test-helper'
 
+#######################################
+# Make the sandbox, a folder to complete in, and one for CDPATH.
+#
+# Globals:
+#   WORK_DIRECTORY: Set to the folder to complete in.
+#   POOL_BASE: Set to the folder that holds pool/.
+#######################################
 function setup() {
   sandbox_setup
 

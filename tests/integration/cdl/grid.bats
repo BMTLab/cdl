@@ -14,6 +14,13 @@ bats_require_minimum_version 1.11.0
 
 load '../../helpers/test-helper'
 
+#######################################
+# Make the sandbox and a folder of thirty entries.
+#
+# Globals:
+#   LISTED_DIRECTORY: Set to the folder that cdl lists.
+#   CDL_TEST_DIRECTORY: Exported with the same folder, for the shell under test.
+#######################################
 function setup() {
   local -a names=()
   local -i number

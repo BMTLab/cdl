@@ -47,6 +47,7 @@ function demo_make_home() {
 #
 # Arguments:
 #   1: Size, e.g. 760, 4.2K, 1.4M.
+#
 # Outputs:
 #   The number of bytes.
 #######################################

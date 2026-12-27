@@ -10,6 +10,9 @@ bats_require_minimum_version 1.11.0
 
 load '../../helpers/test-helper'
 
+#######################################
+# Make the sandbox.
+#######################################
 function setup() {
   sandbox_setup
 }

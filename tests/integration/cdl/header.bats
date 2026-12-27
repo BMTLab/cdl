@@ -15,6 +15,14 @@ bats_require_minimum_version 1.11.0
 
 load '../../helpers/test-helper'
 
+#######################################
+# Make the sandbox and a folder with a directory and a file.
+#
+# Globals:
+#   COLUMNS: Exported as 60.
+#   LISTED_DIRECTORY: Set to the folder that cdl lists.
+#   CDL_TEST_DIRECTORY: Exported with the same folder, for the shell under test.
+#######################################
 function setup() {
   sandbox_setup
   require_gnu_compatible_ls

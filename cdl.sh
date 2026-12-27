@@ -1854,6 +1854,7 @@ function __cdl_format_listing() {
       last_shown = first_shown + capacity - 1
     }
 
+    # Return the cells of the grid that lay_out() made, with its gutters.
     function laid_out_width(    column, total) {
       total = GUTTER * (grid_columns - 1)
       for (column = 1; column <= grid_columns; column++) total += column_cells[column]
@@ -1950,6 +1951,7 @@ function __cdl_format_listing() {
       return human_size(bytes) (bytes < 1024 ? "B" : "")
     }
 
+    # Return a count with its word, as "1 file" or "2 files".
     function plural(count, word) {
       count += 0
 
@@ -1961,10 +1963,12 @@ function __cdl_format_listing() {
       print style(DIM, ELLIPSIS " " text)
     }
 
+    # Return the text in a style of the terminal, or as it is without color.
     function style(code, text) {
       return color ? code text RESET : text
     }
 
+    # Return n spaces, or nothing when n is not above 0.
     function spaces(n) {
       return n > 0 ? sprintf("%" n "s", "") : ""
     }
@@ -2024,6 +2028,7 @@ function __cdl_format_listing() {
       return "1.0" substr(UNITS, unit + 1, 1)
     }
 
+    # Return x, which is not negative, rounded up to a whole number.
     function ceiling(x) {
       return x == int(x) ? x : int(x) + 1
     }
@@ -2229,6 +2234,7 @@ function __cdl_format_listing() {
       range_cells[i] = parts[2] + 0
     }
 
+    # Return the value of a hexadecimal number in uppercase digits.
     function hex(digits,    value, i) {
       value = 0
 
@@ -2793,12 +2799,18 @@ function __cdl_is_zsh_two_word_cd() {
 }
 
 #######################################
-# Run cdl in place of cd (see __cdl_cd); defined with CDL_REPLACE_CD=1.
-#
-# Arguments:
-#   $@: Arguments of cd.
+# Define a cd that runs cdl (see __cdl_cd), for CDL_REPLACE_CD=1.
 #######################################
 function __cdl_define_cd() {
+  #######################################
+  # Change the directory through __cdl_cd, which picks cdl or the shell's cd.
+  #
+  # Arguments:
+  #   $@: Arguments of cd.
+  #
+  # Returns:
+  #   The status of __cdl_cd.
+  #######################################
   function cd() {
     __cdl_cd "$@"
   }

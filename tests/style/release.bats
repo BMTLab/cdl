@@ -10,6 +10,15 @@ bats_require_minimum_version 1.11.0
 
 load '../helpers/test-helper'
 
+#######################################
+# Name the release script and the version of cdl.
+#
+# Globals:
+#   CDL_ROOT, CDL_SCRIPT: The repository and its cdl.sh.
+#   RELEASE: Set to the path of the script.
+#   VERSION: Set to the version in the card of cdl.sh.
+#   GITHUB_ENV: Unset, so that the script writes into no file of a CI job.
+#######################################
 function setup() {
   RELEASE="${CDL_ROOT}/tools/ci/release.sh"
   VERSION="$(sed -n 's/^# Version: *//p' "${CDL_SCRIPT}")"

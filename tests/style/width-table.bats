@@ -14,6 +14,15 @@ load '../helpers/test-helper'
 # the file was generated from another Unicode version than this Python ships.
 readonly UNICODE_MISMATCH=52
 
+#######################################
+# Generate the width table once per file.
+# Without python3, it skips the tests.
+#
+# Globals:
+#   CDL_ROOT: The repository.
+#   GENERATOR: Exported with the path of the generator.
+#   GENERATED_BLOCK: Exported with the path of the generated table.
+#######################################
 function setup_file() {
   if ! command -v python3 >/dev/null; then
     skip 'python3 is not installed'
@@ -35,6 +44,7 @@ function setup_file() {
 #######################################
 function generated_ranges() {
   awk '
+    # Return the value of a hexadecimal number in uppercase digits.
     function hex(digits,    value, i) {
       value = 0
       for (i = 1; i <= length(digits); i++)
