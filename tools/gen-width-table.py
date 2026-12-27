@@ -340,6 +340,13 @@ class RegionNotFoundError(ValueError):
     """The file has no width-table region to replace."""
 
     def __init__(self, path: Path) -> None:
+        """Build the message that names the file and both markers.
+
+        Parameters
+        ----------
+        path : Path
+            The file that lacks the region.
+        """
         message = f"{path}: no '{REGION_START}' ... '{REGION_END}' block"
 
         super().__init__(message)
@@ -365,7 +372,13 @@ class FileRegion:
 
     @property
     def content(self) -> list[str]:
-        """The lines between the markers."""
+        """The lines between the markers.
+
+        Returns
+        -------
+        list[str]
+            A new list of those lines.
+        """
         return self.lines[self.start + 1 : self.end]
 
     def replaced_with(self, content: Sequence[str]) -> list[str]:
