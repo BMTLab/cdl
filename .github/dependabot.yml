@@ -1,14 +1,12 @@
 # .github/dependabot.yml
 #
-# Keeps the actions in .github/workflows
-# and the hook repositories in .pre-commit-config.yaml up to date.
+# Keeps the actions in .github/workflows up to date.
 # They are pinned to a SHA with the version in a comment,
-# as the header of .pre-commit-config.yaml says,
-# and Dependabot moves both together in one weekly pull request per kind.
+# and Dependabot moves both together in one weekly pull request.
 # A release must be 3 days old before it is proposed,
 # so a compromised version has time to be noticed and pulled.
 # The commit messages keep the default "Bump ..." subject,
-# which meets the rules of committed.toml; a "ci:" prefix would not.
+# which has the form that CONTRIBUTING.md asks for; a "ci:" prefix would not.
 
 version: 2
 
@@ -26,17 +24,3 @@ updates:
     labels:
       - dependencies
       - github-actions
-
-  - package-ecosystem: pre-commit
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 3
-    groups:
-      pre-commit:
-        patterns:
-          - '*'
-    labels:
-      - dependencies
-      - pre-commit

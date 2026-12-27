@@ -18,7 +18,7 @@ Read it before you change a workflow, a script of `tools/ci/` or the pin of a to
   which nektos/act understands;
   `.github/zizmor.yml` ignores the audit `self-repository` for that one file.
   `permissions` stay empty at the top of a workflow, and a job takes the least that it needs.
-- `install-tools.sh` pins shellcheck, shfmt, actionlint and yq by version and SHA-256
+- `install-tools.sh` pins shellcheck, shfmt and actionlint by version and SHA-256
   for both architectures of Linux, and bats-core by its tag and commit;
   a download reaches the PATH only after its digest matches.
   To move one, change the version, and take the new digests from the release page.

@@ -20,35 +20,22 @@ You need bash, zsh, [bats-core](https://github.com/bats-core/bats-core) 1.11+,
 [ShellCheck](https://www.shellcheck.net), [shfmt](https://github.com/mvdan/sh),
 [rumdl](https://rumdl.dev) 0.4.4
 (`uv tool install rumdl==0.4.4`),
-[yq](https://github.com/mikefarah/yq) 4,
-which reads `.pre-commit-config.yaml` for a style test,
 and [jq](https://jqlang.org),
 which answers for gh in the tests of `tools/ci/rerun-lost-jobs.sh`;
 perl, which macOS and most distributions bring, runs a test of Ctrl+C;
-Python 3 runs the generator of the width table and its tests;
-the hooks of [commit-checks](https://github.com/BMTLab/commit-checks)
-need Python 3.10 or newer.
+Python 3 runs the generator of the width table and its tests.
 With [GNU parallel](https://www.gnu.org/software/parallel/) installed,
 `make test` runs the test files at the same time.
-[pre-commit](https://pre-commit.com) runs the git hooks
-(`pipx install pre-commit` or `uv tool install pre-commit`).
 `make demo` records the GIF of the README
 with [vhs](https://github.com/charmbracelet/vhs),
 which also needs ttyd and ffmpeg.
 
 ```bash
 make deps     # shows what is installed and what is missing
-make hooks    # installs the git hooks, once per clone
 make check    # lint, Markdown lint, format check and every test, as CI runs it
 ```
 
-Before each commit, the hooks check what the commit adds:
-no large file, no two names that differ in case alone,
-no conflict marker, no private key, no temporary file,
-and no reference left to a path that the commit renames or deletes;
-they also list the untracked files that the commit leaves out.
-Then they check the commit message.
-`make check` stays the full gate.
+`make check` is the full gate of a change.
 
 ## How cdl is built
 
@@ -112,9 +99,7 @@ carry the tag `# bats test_tags=smoke`.
 
 ## Commit messages
 
-The commit-msg hook holds every message to the same form,
-the rules of `committed.toml` and of the message hooks
-in `.pre-commit-config.yaml`:
+Every message has the same form:
 
 - a subject of at most 72 characters, capitalized, without a full stop,
   starting with a verb in the imperative mood:
@@ -128,10 +113,7 @@ in `.pre-commit-config.yaml`:
   a key of one word, a long value indented, no blank line between them;
 - no WIP or `fixup!` commits, no en or em dash, and no curly quote or guillemet.
 
-Before these checks, the hook breaks the lines of each trailer again at pauses,
-where a line runs past 72 characters or ends with an article or a possessive,
-so a trailer may stand on one line.
-Where a session of Claude Code commits, it also adds a `Session:` trailer
+A commit that a session of Claude Code made also has a `Session:` trailer
 with the UUID of that session.
 
 ```text
@@ -231,7 +213,7 @@ and names the code of the recipe in its error line, as `Error 71`.
 1. Fork the repository and branch from `main`.
 2. Add a test for every fixed bug and every new behavior.
 3. Update the README and the `Unreleased` section of `CHANGELOG.md`.
-4. Run `make check`, and commit with the hooks installed.
+4. Run `make check`.
 5. Open the pull request; the template lists what reviewers look for.
 
 By contributing, you agree that your work is licensed

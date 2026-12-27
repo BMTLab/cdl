@@ -1,7 +1,7 @@
 # .rumdl.toml
 #
 # The Markdown rules of the repository, read by rumdl (https://rumdl.dev)
-# in `make lint-md`, in the git hooks, in CI and in editors that know it.
+# in `make lint-md`, in CI and in editors that know it.
 # They follow the profile that every repository of the maintainer copies:
 # the rules of markdownlint keep their numbers and defaults, with these changes.
 

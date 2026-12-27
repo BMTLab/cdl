@@ -9,8 +9,7 @@ and this project adheres to [Semantic Versioning][semver].
 
 ### Changed
 
-- The git hooks of `make hooks` check only what a commit adds and its message;
-  the linters and the tests run in `make check`, whose style tests now also find
+- The style tests of `make check` now also find
   a space or a tab at the end of a line and a text file without a last newline.
 - `make test` and `make smoke` run the test files at the same time
   where GNU parallel is installed, and with 16 CPUs or more
@@ -20,19 +19,13 @@ and this project adheres to [Semantic Versioning][semver].
 
 ### Added
 
-- The git hooks of `make hooks` also run commit-checks:
-  it stops a commit whose message has a trailer that git does not parse,
-  that leaves a reference to a path it renames or deletes,
-  or that adds a temporary file,
-  and it names the untracked files that the commit leaves out.
-  Its hooks need Python 3.10 or newer.
-- A style test of `make check` checks that wrap-message of commit-checks
-  runs first among the hooks of the message in `.pre-commit-config.yaml`,
-  since it rewrites the message;
-  it reads the config through yq, which `make check` now needs,
-  and CI installs yq at a pinned version.
 - CI starts a run again, up to five attempts in all, when GitHub gave a job no runner.
   The style tests of `make check` now need jq for it.
+
+### Removed
+
+- The git hooks and `make hooks`:
+  [CONTRIBUTING.md](./CONTRIBUTING.md) keeps the form of a commit message.
 
 ### Fixed
 

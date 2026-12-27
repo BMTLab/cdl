@@ -36,14 +36,12 @@ Makefile  text eol=lf
 .github/                  export-ignore
 .gitignore                export-ignore
 .idea/                    export-ignore
-.pre-commit-config.yaml   export-ignore
 .rumdl.toml               export-ignore
 .shellcheckrc             export-ignore
 .vscode/                  export-ignore
 CLAUDE.md                 export-ignore
 CONTRIBUTING.md           export-ignore
 Makefile                  export-ignore
-committed.toml            export-ignore
 docs/CONTINUOUS-INTEGRATION.md export-ignore
 docs/demo/demo.tape       export-ignore
 docs/demo/setup.bash      export-ignore

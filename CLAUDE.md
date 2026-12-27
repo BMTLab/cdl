@@ -22,8 +22,7 @@ that only the machine of the maintainer has.
     and runs cdl through `in_shell`; `budget.bats` counts the commands of a call.
   - `style`: the rules a machine can check, the facts that several files share,
     the release steps (`release.bats`), the command lines and the guard of the tools (`tools.bats`),
-    which runs of CI start again (`rerun-lost-jobs.bats`),
-    and the order of the hooks of the message (`pre-commit-config.bats`).
+    and which runs of CI start again (`rerun-lost-jobs.bats`).
   - `helpers`: the helpers that every test loads through `test-helper.bash`,
     the width oracle `screen-cells` and the driver of the zsh completion `zsh-completions`.
 - `tools/`

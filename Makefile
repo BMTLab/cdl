@@ -1,6 +1,6 @@
 # cdl: Makefile
 #
-# Development tasks: lint, format, test, hooks, install, benchmark, demo.
+# Development tasks: lint, format, test, install, benchmark, demo.
 # `make` alone lists them.
 #
 # Needs GNU make 3.81 or newer; the one macOS ships is fine.
@@ -38,7 +38,6 @@ SHELLCHECK   ?= shellcheck
 SHFMT        ?= shfmt
 RUMDL        ?= rumdl
 PYTHON       ?= python3
-PRE_COMMIT   ?= pre-commit
 VHS          ?= vhs
 
 # The test files that hold a test tagged smoke, the ones `make smoke` runs.
@@ -93,7 +92,7 @@ MAKEFLAGS     += --no-print-directory
 .PHONY: help version deps \
         lint lint-md format format-check \
         test test-shells test-style smoke check \
-        hooks install uninstall bench widths demo
+        install uninstall bench widths demo
 
 # ─── Help ───────────────────────────────────────────────────────────────
 
@@ -116,7 +115,7 @@ version: ## Print the version of cdl.sh
 	@printf '%s\n' '$(VERSION)'
 
 deps: ## Check the tools that the targets need
-	@for tool in awk bash zsh $(BATS) parallel $(SHELLCHECK) $(SHFMT) $(RUMDL) $(PYTHON) yq jq perl $(PRE_COMMIT) $(VHS); do \
+	@for tool in awk bash zsh $(BATS) parallel $(SHELLCHECK) $(SHFMT) $(RUMDL) $(PYTHON) jq perl $(VHS); do \
 	  if command -v "$$tool" >/dev/null 2>&1; then \
 	    printf '  $(GREEN)✓$(RESET) %s\n' "$$tool"; \
 	  else \
@@ -176,10 +175,6 @@ check: lint lint-md format-check test ## Run everything CI runs
 	@printf '\n$(GREEN)✓ all checks passed$(RESET)\n'
 
 # ─── Installation ───────────────────────────────────────────────────────
-
-hooks: ## Install the git hooks of .pre-commit-config.yaml, for commits and their messages
-	$(call step,'pre-commit install')
-	@$(PRE_COMMIT) install --install-hooks
 
 install: ## Install cdl.sh as INSTALL_PATH and show the line for your rc file
 	@case '$(INSTALL_MODE)' in \
