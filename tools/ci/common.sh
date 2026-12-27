@@ -67,5 +67,3 @@ function sha256_of() {
 }
 
 # endregion Helpers
-
-### End

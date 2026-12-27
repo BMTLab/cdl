@@ -158,5 +158,3 @@ function only_in_zsh() {
 }
 
 # endregion The shell's own cd
-
-### End

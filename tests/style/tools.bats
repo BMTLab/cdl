@@ -61,5 +61,3 @@ bats_test_function \
 }
 
 # endregion The guard
-
-### End

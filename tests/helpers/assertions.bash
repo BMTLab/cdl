@@ -156,5 +156,3 @@ function fail_with_report() {
 }
 
 # endregion Failure report
-
-### End

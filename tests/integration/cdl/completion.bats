@@ -339,5 +339,3 @@ function zsh_completions() {
 }
 
 # endregion zsh
-
-### End

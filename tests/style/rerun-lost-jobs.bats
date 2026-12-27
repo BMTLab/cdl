@@ -252,5 +252,3 @@ bats_test_function \
   -- an_answer_without_facts_ends_with_github '"failure"' 1 "${LOST_JOB}" $'\xc2\xb2'
 
 # endregion Errors
-
-### End

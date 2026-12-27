@@ -322,5 +322,3 @@ done
 }
 
 # endregion The shell of the user
-
-### End

@@ -47,5 +47,3 @@ source "${__CDL_HELPERS_DIRECTORY}/fixtures.bash"
 source "${__CDL_HELPERS_DIRECTORY}/screen.bash"
 # shellcheck source=fakes.bash
 source "${__CDL_HELPERS_DIRECTORY}/fakes.bash"
-
-### End

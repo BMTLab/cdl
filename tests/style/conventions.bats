@@ -572,5 +572,3 @@ function named_exit_codes() {
 }
 
 # endregion Code style
-
-### End

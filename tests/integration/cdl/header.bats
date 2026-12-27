@@ -345,5 +345,3 @@ done
 }
 
 # endregion Git branch
-
-### End

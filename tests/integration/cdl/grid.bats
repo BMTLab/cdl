@@ -203,5 +203,3 @@ function entry_rows() {
 }
 
 # endregion Columns
-
-### End

@@ -207,5 +207,3 @@ widths: ## Regenerate the width table in cdl.sh from Unicode data
 demo: ## Record docs/demo/demo.gif for the README with vhs
 	$(call step,'vhs docs/demo/demo.tape')
 	@$(VHS) docs/demo/demo.tape
-
-### End

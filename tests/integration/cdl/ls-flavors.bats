@@ -132,5 +132,3 @@ function setup() {
 }
 
 # endregion BSD ls
-
-### End

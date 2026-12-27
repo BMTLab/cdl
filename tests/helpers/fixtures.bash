@@ -202,5 +202,3 @@ function paint() {
 }
 
 # endregion Canned ls -l lines
-
-### End

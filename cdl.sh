@@ -2840,5 +2840,3 @@ fi
 unset -f __cdl_is_executed
 
 # endregion Execution guard
-
-### End

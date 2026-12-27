@@ -138,5 +138,3 @@ function setup() {
 }
 
 # endregion Stdin that is not a pipe
-
-### End

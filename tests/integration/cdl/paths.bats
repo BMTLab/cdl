@@ -335,5 +335,3 @@ bats_test_function \
 }
 
 # endregion Tilde
-
-### End

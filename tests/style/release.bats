@@ -100,5 +100,3 @@ function setup() {
 }
 
 # endregion Usage
-
-### End

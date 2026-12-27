@@ -179,5 +179,3 @@ function demo_setup() {
 demo_setup
 
 # endregion Shell
-
-### End

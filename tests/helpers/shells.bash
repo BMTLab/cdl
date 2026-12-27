@@ -171,5 +171,3 @@ function format_listing() {
 }
 
 # endregion Shortcuts
-
-### End

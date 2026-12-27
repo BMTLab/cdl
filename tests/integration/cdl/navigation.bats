@@ -363,5 +363,3 @@ bats_test_function \
 }
 
 # endregion Directory errors
-
-### End

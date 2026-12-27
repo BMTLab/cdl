@@ -1073,5 +1073,3 @@ while IFS= read -r __awk_name; do
 done < <(available_awks)
 
 # endregion Screen width of names
-
-### End

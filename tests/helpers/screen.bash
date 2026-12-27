@@ -161,5 +161,3 @@ function assert_fits_width() {
 }
 
 # endregion Columns
-
-### End
