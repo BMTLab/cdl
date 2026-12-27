@@ -84,7 +84,7 @@ ifeq ($(strip $(NO_COLOR)),)
 endif
 
 # $(call step,what): announce a step.
-step = @printf '$(CYAN)→$(RESET) %s\n' $(1)
+step = @printf -- '$(CYAN)->$(RESET) %s\n' $(1)
 
 .DEFAULT_GOAL := help
 MAKEFLAGS     += --no-print-directory
@@ -149,7 +149,7 @@ test: test-shells test-style ## Run the whole suite in every shell of TEST_SHELL
 
 test-shells: ## Run the unit and integration tests in every shell of TEST_SHELLS
 	@for shell in $(TEST_SHELLS); do \
-	  printf '$(CYAN)→$(RESET) bats: cdl running in %s\n' "$$shell"; \
+	  printf -- '$(CYAN)->$(RESET) bats: cdl running in %s\n' "$$shell"; \
 	  report=(); \
 	  if [[ -n '$(BATS_REPORT_DIR)' ]]; then \
 	    report_directory='$(BATS_REPORT_DIR)'/"$${shell//\//_}"; \
@@ -166,7 +166,7 @@ test-style: ## Check the code style rules and the facts files share
 
 smoke: ## Run the tests tagged smoke, a quick part of the suite, in every shell of TEST_SHELLS
 	@for shell in $(TEST_SHELLS); do \
-	  printf '$(CYAN)→$(RESET) bats smoke: cdl running in %s\n' "$$shell"; \
+	  printf -- '$(CYAN)->$(RESET) bats smoke: cdl running in %s\n' "$$shell"; \
 	  CDL_TEST_SHELL="$$shell" $(BATS) $(BATS_JOBS) $(BATS_FLAGS) --filter-tags smoke \
 	    $(SMOKE_FILES) || exit $(MAKE_ERR_SMOKE); \
 	done
