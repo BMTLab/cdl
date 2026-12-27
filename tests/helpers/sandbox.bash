@@ -68,11 +68,15 @@ SANDBOX_CDL_SETTINGS="$(list_cdl_settings)"
 # the time zone, the locale, the terminal type and width,
 # and the ls colors; unsets everything else cdl reacts to,
 # its own settings too, which the shell of the user may export.
+# Turns the config of git off, and unsets the variables of git:
+# a caller, such as rebase --exec, sets GIT_DIR,
+# and the git of a test would then write into the repository of the caller.
 # Paths are physical, because macOS links /var to /private/var
 # and cd would otherwise report a different spelling.
 #
 # Globals:
-#   HOME, FAKE_BIN_DIRECTORY, PATH, TZ, LANG, TERM, COLUMNS, LS_COLORS (write);
+#   HOME, FAKE_BIN_DIRECTORY, PATH, TZ, LANG, TERM, COLUMNS, LS_COLORS,
+#   GIT_CONFIG_GLOBAL, GIT_CONFIG_NOSYSTEM (write);
 #   SANDBOX_CDL_SETTINGS (read).
 #######################################
 function sandbox_setup() {
@@ -93,6 +97,10 @@ function sandbox_setup() {
 
   unset LC_ALL LC_CTYPE LC_COLLATE LC_MESSAGES LC_NUMERIC LC_TIME
   unset NO_COLOR CLICOLOR CLICOLOR_FORCE CDPATH OLDPWD LINES
+
+  unset "${!GIT_@}"
+  export GIT_CONFIG_GLOBAL=/dev/null
+  export GIT_CONFIG_NOSYSTEM=1
 
   # The README has the user export CDL_REPLACE_CD=1, for one.
   while IFS= read -r setting; do

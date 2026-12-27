@@ -54,14 +54,13 @@ function make_git_head() {
 }
 
 #######################################
-# Run git on its own, away from the configuration of the machine.
+# Run git with the name and the address that a commit needs.
 #
 # Arguments:
 #   $@: Arguments for git.
 #######################################
 function sandbox_git() {
-  GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
-    git -c user.name='cdl tests' -c user.email='cdl@example.invalid' \
+  git -c user.name='cdl tests' -c user.email='cdl@example.invalid' \
     -c commit.gpgsign=false "$@"
 }
 
