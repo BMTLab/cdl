@@ -60,7 +60,7 @@ function has_supported_busybox_awk() {
   version="${version%% *}"
 
   # The numbers reach arithmetic only as plain digits.
-  if [[ ! "${version}" =~ ^([0-9]+)\.([0-9]+) ]]; then
+  if [[ ! "${version}" =~ ^([[:digit:]]+)\.([[:digit:]]+) ]]; then
     return 1
   fi
 

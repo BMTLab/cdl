@@ -155,7 +155,7 @@ function report_violations() {
   version="$(script_header 'Version')"
 
   # Assert
-  if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  if [[ ! "${version}" =~ ^[[:digit:]]+\.[[:digit:]]+\.[[:digit:]]+$ ]]; then
     fail_with_report "not a semantic version: '${version}'"
   fi
 }
