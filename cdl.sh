@@ -1461,6 +1461,15 @@ function __cdl_list_current_directory() {
 # The name cdl 1.0 documented for `cd` wrappers,
 # kept so that existing ~/.bashrc and ~/.zshrc files keep working;
 # new setups should call cdl_list.
+#
+# Arguments:
+#   $@: The options of cdl_list.
+#
+# Outputs:
+#   The listing to stdout; errors to stderr.
+#
+# Returns:
+#   0 on success; the code of cdl_list if it failed.
 #######################################
 function __cdl_print_listing() {
   cdl_list "$@"
