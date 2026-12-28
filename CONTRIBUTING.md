@@ -23,6 +23,7 @@ You need bash, zsh, [bats-core](https://github.com/bats-core/bats-core) 1.11+,
 and [jq](https://jqlang.org),
 which answers for gh in the tests of `tools/ci/rerun-lost-jobs.sh`;
 perl, which macOS and most distributions bring, runs a test of Ctrl+C;
+git lists the test files, and `script` gives the tests a terminal;
 Python 3 runs the generator of the width table and its tests.
 With [GNU parallel](https://www.gnu.org/software/parallel/) installed,
 `make test` runs the test files at the same time.
@@ -111,6 +112,9 @@ Every message has the same form:
   since a line breaks where a reader would pause;
 - trailers, such as `Co-authored-by:`, in the form that git parses:
   a key of one word, a long value indented, no blank line between them;
+- where trailers make up the body, `Why:` gives the reason,
+  `Changed:` what a user sees, `Breaking:` what stops working,
+  and `Verified:` the checks that ran;
 - no WIP or `fixup!` commits, no en or em dash, and no curly quote or guillemet.
 
 A commit that a session of Claude Code made also has a `Session:` trailer
@@ -162,7 +166,7 @@ The style tests check the rest.
   since `$(...)` costs a fork.
 - Sourcing it runs no external command and is safe to repeat:
   the `readonly` codes are guarded, and the probes start fresh.
-- A listing runs `ls` once and `awk` once, and `tput` only without `COLUMNS`;
+- A listing runs `ls` once and `awk` once, and `tput` only without `COLUMNS` or `LINES`;
   the probes of `ls` and `awk` run once per shell session.
 - Its awk program is POSIX awk, since it runs under gawk, mawk, BSD awk
   and busybox awk (1.34 and later, as the parser of 1.30 loses functions):

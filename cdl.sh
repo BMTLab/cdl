@@ -193,7 +193,8 @@ Settings (environment variables):
 Examples:
   cdl ~/projects        Change into ~/projects and list it.
   cdl -                 Go back to the previous directory.
-  cdl "$(xclip -o)"     Change into the path held in the clipboard.
+  cdl "$(xclip -selection clipboard -o)"
+                        Change into the path held in the clipboard.
   cdl ~/notes/todo.md   Change into ~/notes, with todo.md marked.
   echo /var/log | cdl   List /var/log (see Pipes).
   cdl -a /usr/bin       List all of /usr/bin, however long.
