@@ -75,7 +75,9 @@ INSTALL_MODE ?= symlink
 
 # ─── Output ─────────────────────────────────────────────────────────────
 
-ifeq ($(strip $(NO_COLOR)),)
+# Colors go to a terminal alone, and never under NO_COLOR: a script and an agent read plain text.
+# make sets MAKE_TERMOUT where its stdout is a terminal.
+ifneq ($(if $(strip $(NO_COLOR)),,$(MAKE_TERMOUT)),)
   BOLD  := \033[1m
   DIM   := \033[2m
   GREEN := \033[32m
