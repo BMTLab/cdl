@@ -121,6 +121,7 @@ An empty value counts as unset,
 and an invalid one fails with `CDL_ERR_SETTING` before cdl moves.
 `CDL_REPLACE_CD` acts when cdl is loaded,
 so it goes above the line that loads it.
+While `NO_COLOR` holds a value, cdl writes no color, whatever `CDL_COLOR` says.
 
 | Variable          | Values                    | Default | Effect                                         |
 | ----------------- | ------------------------- | ------- | ---------------------------------------------- |

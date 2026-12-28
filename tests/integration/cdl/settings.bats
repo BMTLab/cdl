@@ -162,10 +162,23 @@ done
   assert_output_contains $'\033[01;34msrc'
 }
 
-@test "CDL_COLOR=always wins over NO_COLOR, as no-color.org asks" {
+@test "NO_COLOR wins over CDL_COLOR=always" {
+  # Arrange
+  export NO_COLOR=1
+
+  # Act
+  run --separate-stderr in_shell 'CDL_COLOR=always cdl "$1"' "${LISTED_DIRECTORY}"
+
+  # Assert
+  assert_success
+  assert_output_contains 'src'
+  refute_output_contains $'\033'
+}
+
+@test "CDL_COLOR=always colors a pipe while NO_COLOR is empty" {
   # Arrange
   require_gnu_compatible_ls
-  export NO_COLOR=1
+  export NO_COLOR=''
 
   # Act
   run --separate-stderr in_shell 'CDL_COLOR=always cdl "$1"' "${LISTED_DIRECTORY}"

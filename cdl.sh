@@ -166,8 +166,9 @@ Options:
 
 Settings (environment variables):
   CDL_COLOR        auto (default), always or never.
-                   auto colors a terminal unless NO_COLOR is set;
-                   always and never win over NO_COLOR.
+                   auto colors a terminal alone.
+                   While NO_COLOR holds a value, cdl writes no color,
+                   also under always.
   CDL_HIDDEN       1 (default) lists hidden entries; 0 leaves them out.
   CDL_WIDTH        Terminal width in columns. Empty, the default,
                    means COLUMNS, then tput, then 80.
@@ -263,8 +264,9 @@ function __cdl_error() {
 # so that a typo in an rc file shows at once.
 #
 #   Variable    Values                  Default  Effect
-#   CDL_COLOR   auto, always, never     auto     Colors: on a terminal for auto,
-#                                                unless NO_COLOR is set.
+#   CDL_COLOR   auto, always, never     auto     Colors: on a terminal for auto.
+#                                                NO_COLOR turns them off,
+#                                                also for always.
 #   CDL_HIDDEN  0, 1                    1        List hidden entries.
 #   CDL_WIDTH   a positive number       empty    Width of the terminal;
 #                                                empty: COLUMNS, tput, 80.
@@ -1134,10 +1136,10 @@ function __cdl_can_print_utf8() {
 #######################################
 # Decide whether the listing should be colored.
 #
-# CDL_COLOR=always and never decide by themselves.
-# Under auto, colors go to terminals only,
-# and NO_COLOR (https://no-color.org) turns them off;
-# as no-color.org asks, a setting of cdl itself wins over NO_COLOR.
+# NO_COLOR (https://no-color.org) comes first, also before CDL_COLOR=always,
+# so one variable turns off the colors of every program that reads it.
+# no-color.org would let the setting of cdl win: cdl departs from it there on purpose.
+# Then CDL_COLOR=always and never decide, and under auto, colors go to terminals only.
 #
 # Globals:
 #   __cdl_setting_color, NO_COLOR (read).
@@ -1146,10 +1148,14 @@ function __cdl_can_print_utf8() {
 #   0 to use colors; 1 otherwise.
 #######################################
 function __cdl_should_color() {
+  if [[ -n "${NO_COLOR-}" ]]; then
+    return 1
+  fi
+
   case "${__cdl_setting_color}" in
     always) return 0 ;;
     never) return 1 ;;
-    *) [[ -z "${NO_COLOR-}" && -t 1 ]] ;;
+    *) [[ -t 1 ]] ;;
   esac
 }
 

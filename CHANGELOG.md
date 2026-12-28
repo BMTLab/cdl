@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning][semver].
 
 ### Changed
 
+- `NO_COLOR` wins over `CDL_COLOR=always`: while it holds a value, cdl writes no color.
+  `CDL_COLOR=always` used to win.
+  For one listing in color, run `NO_COLOR= CDL_COLOR=always cdl`.
 - The style tests of `make check` now also find
   a space or a tab at the end of a line and a text file without a last newline.
 - `make test` and `make smoke` run the test files at the same time
@@ -35,6 +38,8 @@ and this project adheres to [Semantic Versioning][semver].
   which they took for a digit in a locale such as en_US.UTF-8.
 - `tools/gen-width-table.py` names a file that is not UTF-8 and exits with 51.
   It used to end with a traceback and status 1.
+- `make help` writes its colors to a terminal alone.
+  It used to write them into a pipe and a file too, unless `NO_COLOR` was set.
 
 ## [2.0.1] - 2026-10-21
 
