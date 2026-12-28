@@ -75,9 +75,13 @@ function setup() {
   run --separate-stderr "${RELEASE}" notes "${VERSION}" "${notes}"
 
   # Assert:
-  # the section starts with a subsection, not with its own heading.
+  # the notes hold the text of the section, without its own heading or that of the next one.
   assert_success
-  assert_equal "$(head -n 1 "${notes}")" '### Fixed' 'first line of the notes'
+  [[ -n "$(head -n 1 "${notes}")" ]]
+  run grep -c '^### ' "${notes}"
+  assert_success
+  run grep '^## ' "${notes}"
+  assert_equal "${status}" 1 'status of the search for a heading of a version'
 }
 
 @test "a version without a CHANGELOG section fails with RELEASE_ERR_NOTES" {

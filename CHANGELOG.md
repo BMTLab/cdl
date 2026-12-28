@@ -7,11 +7,17 @@ and this project adheres to [Semantic Versioning][semver].
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-28
+
+One change reaches everybody who sets both `NO_COLOR` and `CDL_COLOR=always`:
+`NO_COLOR` now wins. The rest is for those who read the docs or work on cdl.
+
 ### Changed
 
 - `NO_COLOR` wins over `CDL_COLOR=always`: while it holds a value, cdl writes no color.
   `CDL_COLOR=always` used to win.
   For one listing in color, run `NO_COLOR= CDL_COLOR=always cdl`.
+- `make lint-md` and `make check` lint Markdown with rumdl, no longer with markdownlint.
 - The style tests of `make check` now also find
   a space or a tab at the end of a line and a text file without a last newline.
 - `make test` and `make smoke` run the test files at the same time
@@ -19,9 +25,13 @@ and this project adheres to [Semantic Versioning][semver].
   the tests of each file too; CI runs its test files at the same time.
   They used to run the tests one by one,
   as `make test BATS_JOBS='--jobs 1'` still does.
+- `make deps` also looks for GNU parallel, rumdl, jq and perl,
+  and no longer for markdownlint and pre-commit.
 
 ### Added
 
+- The README tells how to update, check and remove cdl, how to use it in a pipe,
+  and what `cdl_list` is for.
 - CI starts a run again, up to five attempts in all, when GitHub gave a job no runner.
   The style tests of `make check` now need jq for it.
 
@@ -32,6 +42,14 @@ and this project adheres to [Semantic Versioning][semver].
 
 ### Fixed
 
+- The README said that cdl has all its features on macOS and Alpine.
+  Without a GNU `ls`, uutils `ls` or `gls`, it prints a plain `ls -Alh`.
+- The README said that `-a` shows every entry, and that a call takes about 5 ms.
+  `-a` lifts the cut alone, and a folder with 3000 entries takes about 25 ms.
+- `cdl --help` names `xclip -selection clipboard -o` for the clipboard.
+  `xclip -o` alone reads the text that you selected last.
+- SECURITY.md names the private report of GitHub, and no release branch,
+  which cdl never had.
 - Ctrl+C also ends a loop of bash around a script of `tools/`,
   which used to go on with its next pass.
 - `tools/bench.sh` and `tools/ci/rerun-lost-jobs.sh` refuse a superscript two for a number,
@@ -210,7 +228,8 @@ and this project adheres to [Semantic Versioning][semver].
 
 [keepachangelog]: https://keepachangelog.com/en/1.1.0/
 [semver]: https://semver.org/spec/v2.0.0.html
-[Unreleased]: https://github.com/BMTLab/cdl/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/BMTLab/cdl/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/BMTLab/cdl/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/BMTLab/cdl/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/BMTLab/cdl/compare/5f79e8d...v2.0.0
 [1.0.1]: https://github.com/BMTLab/cdl/compare/v1.0.0...5f79e8d
